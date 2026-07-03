@@ -135,28 +135,147 @@ Large annotations, image assets, and model weights are hosted on Hugging Face.
 
 Assembly uses `Feat.` for Feature-Based retrieval and `Intent` for Intent-Based matching. `Chain-of-Editing` is benchmark-only and excluded from training.
 
-| Level | Sub-task | Image Source | Mod. | Assembly | Train Pool | Bench Episodes |
-| --- | --- | --- | --- | --- | ---: | ---: |
-| 1. Perception | Visual Grounding | [LAION-HR][laion] | Und. | Feat. | 66,347 | 100 |
-| 1. Perception | Attribute Recognition | [LAION-HR][laion] | Und. | Feat. | 64,338 | 100 |
-| 1. Perception | Image Manipulation | Synthesis | Gen. | Feat. | 59,415 | 50 |
-| 2. Imitation | Style-Aware Caption | [LAION-HR][laion] | Und. | Feat. | 67,225 | 100 |
-| 2. Imitation | Scene Reasoning | [LAION-HR][laion] | Und. | Feat. | 66,074 | 100 |
-| 2. Imitation | Instructional Generation | Synthesis | Gen. | Feat. | 60,990 | 50 |
-| 3. Conception | Fast Concept Mapping | Synthesis | Und. | Intent | 50,000 | 100 |
-| 3. Conception | Fast Concept Generation | Synthesis | Gen. | Intent | 50,000 | 100 |
-| 4. Deduction | World-Aware Planning | [World-Aware Planning][wap] | Und. | Intent | 29,824 | 100 |
-| 4. Deduction | Chain-of-Editing | Synthesis | Gen. | Intent | -- | 50 |
-| 5. Analogy | Analogical Inference | [LAION-HR][laion] | Und. | Intent | 51,028 | 100 |
-| 5. Analogy | Analogical Editing | Synthesis | Gen. | Intent | 18,710 | 50 |
-| 6. Discernment | Aesthetic Assessment | [AVA][ava] | Und. | Feat. | 80,481 | 100 |
-| 6. Discernment | Forgery Detection | [AIGI-Holmes][aigi] | Und. | Feat. | 40,661 | 100 |
-| 6. Discernment | Visual Refinement | Synthesis | Gen. | Feat. | 27,996 | 50 |
-
-[laion]: https://laion.ai/blog/laion-5b/
-[ava]: https://arxiv.org/abs/1412.4940
-[aigi]: https://arxiv.org/abs/2507.02664
-[wap]: https://huggingface.co/datasets/sii-research/World-Aware-Planning
+<table>
+  <thead>
+    <tr>
+      <th>Level</th>
+      <th>Sub-task</th>
+      <th>Image Source</th>
+      <th>Mod.</th>
+      <th>Assembly</th>
+      <th align="right">Train Pool</th>
+      <th align="right">Bench Episodes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="3" valign="middle"><strong>1. Perception</strong></td>
+      <td>Visual Grounding</td>
+      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
+      <td>Und.</td>
+      <td>Feat.</td>
+      <td align="right">66,347</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Attribute Recognition</td>
+      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
+      <td>Und.</td>
+      <td>Feat.</td>
+      <td align="right">64,338</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Image Manipulation</td>
+      <td>Synthesis</td>
+      <td>Gen.</td>
+      <td>Feat.</td>
+      <td align="right">59,415</td>
+      <td align="right">50</td>
+    </tr>
+    <tr>
+      <td rowspan="3" valign="middle"><strong>2. Imitation</strong></td>
+      <td>Style-Aware Caption</td>
+      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
+      <td>Und.</td>
+      <td>Feat.</td>
+      <td align="right">67,225</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Scene Reasoning</td>
+      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
+      <td>Und.</td>
+      <td>Feat.</td>
+      <td align="right">66,074</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Instructional Generation</td>
+      <td>Synthesis</td>
+      <td>Gen.</td>
+      <td>Feat.</td>
+      <td align="right">60,990</td>
+      <td align="right">50</td>
+    </tr>
+    <tr>
+      <td rowspan="2" valign="middle"><strong>3. Conception</strong></td>
+      <td>Fast Concept Mapping</td>
+      <td>Synthesis</td>
+      <td>Und.</td>
+      <td>Intent</td>
+      <td align="right">50,000</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Fast Concept Generation</td>
+      <td>Synthesis</td>
+      <td>Gen.</td>
+      <td>Intent</td>
+      <td align="right">50,000</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td rowspan="2" valign="middle"><strong>4. Deduction</strong></td>
+      <td>World-Aware Planning</td>
+      <td><a href="https://huggingface.co/datasets/sii-research/World-Aware-Planning">World-Aware Planning</a></td>
+      <td>Und.</td>
+      <td>Intent</td>
+      <td align="right">29,824</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Chain-of-Editing</td>
+      <td>Synthesis</td>
+      <td>Gen.</td>
+      <td>Intent</td>
+      <td align="right">--</td>
+      <td align="right">50</td>
+    </tr>
+    <tr>
+      <td rowspan="2" valign="middle"><strong>5. Analogy</strong></td>
+      <td>Analogical Inference</td>
+      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
+      <td>Und.</td>
+      <td>Intent</td>
+      <td align="right">51,028</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Analogical Editing</td>
+      <td>Synthesis</td>
+      <td>Gen.</td>
+      <td>Intent</td>
+      <td align="right">18,710</td>
+      <td align="right">50</td>
+    </tr>
+    <tr>
+      <td rowspan="3" valign="middle"><strong>6. Discernment</strong></td>
+      <td>Aesthetic Assessment</td>
+      <td><a href="https://arxiv.org/abs/1412.4940">AVA</a></td>
+      <td>Und.</td>
+      <td>Feat.</td>
+      <td align="right">80,481</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Forgery Detection</td>
+      <td><a href="https://arxiv.org/abs/2507.02664">AIGI-Holmes</a></td>
+      <td>Und.</td>
+      <td>Feat.</td>
+      <td align="right">40,661</td>
+      <td align="right">100</td>
+    </tr>
+    <tr>
+      <td>Visual Refinement</td>
+      <td>Synthesis</td>
+      <td>Gen.</td>
+      <td>Feat.</td>
+      <td align="right">27,996</td>
+      <td align="right">50</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 🧠 CAPM Architecture
 
