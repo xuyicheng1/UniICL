@@ -58,7 +58,7 @@
 
 UniICL is a unified multimodal in-context learning framework for both visual
 understanding and generation. The release includes the UniICL model code,
-UniICL-760K data utilities, UniICL-Bench evaluation scripts, and links to the
+UniICL-760K data utilities, UniICL&#8209;Bench evaluation scripts, and links to the
 public model and dataset assets.
 
 <a id="highlights"></a>
@@ -77,7 +77,7 @@ public model and dataset assets.
     </td>
     <td width="25%" valign="top">
       <img src="https://img.shields.io/badge/Benchmark-15%20subtasks-f97316?style=flat-square" alt="Benchmark"><br>
-      UniICL-Bench evaluates clean shot scaling and stability under context replacement, reordering, and noisy demonstrations.
+      UniICL&#8209;Bench evaluates clean shot scaling and stability under context replacement, reordering, and noisy demonstrations.
     </td>
     <td width="25%" valign="top">
       <img src="https://img.shields.io/badge/CAPM-Context%20adaptive-7c3aed?style=flat-square" alt="CAPM"><br>
@@ -94,7 +94,7 @@ public model and dataset assets.
 | --- | --- |
 | `UniICL/` | Model implementation, CAPM module, training code, and minimal inference entrypoint. |
 | `UniICL-760K/` | Dataset documentation, conversion scripts, and Hugging Face packaging utilities. |
-| `UniICL-Bench/` | Benchmark annotations, task evaluators, scorer wrappers, and the shared evaluation entrypoint. |
+| <code>UniICL&#8209;Bench/</code> | Benchmark annotations, task evaluators, scorer wrappers, and the shared evaluation entrypoint. |
 
 Large annotations, image assets, and model weights are hosted on Hugging Face.
 
@@ -327,9 +327,9 @@ Use `--no-capm` to disable CAPM at inference time for ablations.
 
 <a id="uniicl-bench-evaluation"></a>
 
-## 🧪 UniICL-Bench Evaluation
+## 🧪 UniICL&#8209;Bench Evaluation
 
-UniICL-Bench contains 1,250 benchmark episodes across 15 subtasks. The shared
+UniICL&#8209;Bench contains 1,250 benchmark episodes across 15 subtasks. The shared
 entrypoint is [`UniICL-Bench/run_eval.py`](UniICL-Bench/run_eval.py).
 
 Run one task at a fixed shot count:
@@ -367,7 +367,7 @@ Supported public task keys are listed in
   <img src="assets/main_results.png" width="1000px" alt="UniICL main benchmark results">
 </p>
 
-<p align="center"><em>Main UniICL-Bench results across capability categories. Z.s., Pk., and Eff. denote zero-shot, peak shot performance, and ICL efficiency.</em></p>
+<p align="center"><em>Main UniICL&#8209;Bench results across capability categories. Z.s., Pk., and Eff. denote zero-shot, peak shot performance, and ICL efficiency.</em></p>
 
 <p align="center">
   <img src="assets/qualitative_results.png" width="1000px" alt="Qualitative generation comparisons">
