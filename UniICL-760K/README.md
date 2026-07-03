@@ -33,124 +33,27 @@ The release contains `14` training tasks:
 
 These tasks span the full capability spectrum targeted by UniICL:
 
-<table>
-  <thead>
-    <tr>
-      <th>Level</th>
-      <th>Task</th>
-      <th>Directory</th>
-      <th>Image Source</th>
-      <th>Assembly</th>
-      <th align="right">Released samples</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="3" valign="middle"><strong>Perception</strong></td>
-      <td>Visual Grounding</td>
-      <td><code>Visual-Grounding/</code></td>
-      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
-      <td>Feature-Based</td>
-      <td align="right">66,347</td>
-    </tr>
-    <tr>
-      <td>Attribute Recognition</td>
-      <td><code>Attribute-Recognition/</code></td>
-      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
-      <td>Feature-Based</td>
-      <td align="right">64,338</td>
-    </tr>
-    <tr>
-      <td>Image Manipulation</td>
-      <td><code>Image-Manipulation/</code></td>
-      <td>Synthesis</td>
-      <td>Feature-Based</td>
-      <td align="right">39,201</td>
-    </tr>
-    <tr>
-      <td rowspan="3" valign="middle"><strong>Imitation</strong></td>
-      <td>Style-Aware Caption</td>
-      <td><code>Style-Aware-Caption/</code></td>
-      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
-      <td>Feature-Based</td>
-      <td align="right">67,225</td>
-    </tr>
-    <tr>
-      <td>Scene Reasoning</td>
-      <td><code>Scene-Reasoning/</code></td>
-      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
-      <td>Feature-Based</td>
-      <td align="right">66,074</td>
-    </tr>
-    <tr>
-      <td>Instructional Generation</td>
-      <td><code>Instructional-Generation/</code></td>
-      <td>Synthesis</td>
-      <td>Feature-Based</td>
-      <td align="right">60,990</td>
-    </tr>
-    <tr>
-      <td rowspan="2" valign="middle"><strong>Conception</strong></td>
-      <td>Fast Concept Mapping</td>
-      <td><code>Fast-Concept-Mapping/</code></td>
-      <td>Synthesis</td>
-      <td>Intent-Based</td>
-      <td align="right">50,000</td>
-    </tr>
-    <tr>
-      <td>Fast Concept Generation</td>
-      <td><code>Fast-Concept-Generation/</code></td>
-      <td>Synthesis</td>
-      <td>Intent-Based</td>
-      <td align="right">50,000</td>
-    </tr>
-    <tr>
-      <td valign="middle"><strong>Deduction</strong></td>
-      <td>World-Aware Planning</td>
-      <td><code>World-Aware-Planning/</code></td>
-      <td><a href="https://huggingface.co/datasets/sii-research/World-Aware-Planning">World-Aware Planning</a></td>
-      <td>Intent-Based</td>
-      <td align="right">63,964</td>
-    </tr>
-    <tr>
-      <td rowspan="2" valign="middle"><strong>Analogy</strong></td>
-      <td>Analogical Inference</td>
-      <td><code>Analogical-Inference/</code></td>
-      <td><a href="https://laion.ai/blog/laion-5b/">LAION-HR</a></td>
-      <td>Intent-Based</td>
-      <td align="right">51,028</td>
-    </tr>
-    <tr>
-      <td>Analogical Editing</td>
-      <td><code>Analogical-Editing/</code></td>
-      <td>Synthesis</td>
-      <td>Intent-Based</td>
-      <td align="right">18,710</td>
-    </tr>
-    <tr>
-      <td rowspan="3" valign="middle"><strong>Discernment</strong></td>
-      <td>Aesthetic Assessment</td>
-      <td><code>Aesthetic-Assessment/</code></td>
-      <td><a href="https://arxiv.org/abs/1412.4940">AVA</a></td>
-      <td>Feature-Based</td>
-      <td align="right">80,481</td>
-    </tr>
-    <tr>
-      <td>Forgery Detection</td>
-      <td><code>Forgery-Detection/</code></td>
-      <td><a href="https://arxiv.org/abs/2507.02664">AIGI-Holmes</a></td>
-      <td>Feature-Based</td>
-      <td align="right">40,661</td>
-    </tr>
-    <tr>
-      <td>Visual Refinement</td>
-      <td><code>Visual-Refinement/</code></td>
-      <td>Synthesis</td>
-      <td>Feature-Based</td>
-      <td align="right">27,996</td>
-    </tr>
-  </tbody>
-</table>
+| Level | Task | Directory | Image Source | Assembly | Released samples |
+| --- | --- | --- | --- | --- | ---: |
+| Perception | Visual Grounding | `Visual-Grounding/` | [LAION-HR][laion] | Feature-Based | 66,347 |
+| Perception | Attribute Recognition | `Attribute-Recognition/` | [LAION-HR][laion] | Feature-Based | 64,338 |
+| Imitation | Style-Aware Caption | `Style-Aware-Caption/` | [LAION-HR][laion] | Feature-Based | 67,225 |
+| Imitation | Scene Reasoning | `Scene-Reasoning/` | [LAION-HR][laion] | Feature-Based | 66,074 |
+| Imitation | Instructional Generation | `Instructional-Generation/` | Synthesis | Feature-Based | 60,990 |
+| Perception | Image Manipulation | `Image-Manipulation/` | Synthesis | Feature-Based | 39,201 |
+| Conception | Fast Concept Mapping | `Fast-Concept-Mapping/` | Synthesis | Intent-Based | 50,000 |
+| Conception | Fast Concept Generation | `Fast-Concept-Generation/` | Synthesis | Intent-Based | 50,000 |
+| Deduction | World-Aware Planning | `World-Aware-Planning/` | [World-Aware Planning][wap] | Intent-Based | 63,964 |
+| Analogy | Analogical Inference | `Analogical-Inference/` | [LAION-HR][laion] | Intent-Based | 51,028 |
+| Analogy | Analogical Editing | `Analogical-Editing/` | Synthesis | Intent-Based | 18,710 |
+| Discernment | Aesthetic Assessment | `Aesthetic-Assessment/` | [AVA][ava] | Feature-Based | 80,481 |
+| Discernment | Forgery Detection | `Forgery-Detection/` | [AIGI-Holmes][aigi] | Feature-Based | 40,661 |
+| Discernment | Visual Refinement | `Visual-Refinement/` | Synthesis | Feature-Based | 27,996 |
+
+[laion]: https://laion.ai/blog/laion-5b/
+[ava]: https://arxiv.org/abs/1412.4940
+[aigi]: https://arxiv.org/abs/2507.02664
+[wap]: https://huggingface.co/datasets/sii-research/World-Aware-Planning
 
 Release totals:
 
