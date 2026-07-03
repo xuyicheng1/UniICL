@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
-"""Public release module documentation."""
-
 import json
 import os
 import re
@@ -18,7 +15,6 @@ import argparse
 DEFAULT_IMAGE_BASE_PATH = str(Path(__file__).resolve().parent)
 
 def weighted_choice(shots: List[int], weights: List[int]) -> int:
-    """Public release documentation."""
     total = sum(weights)
     r = random.randint(1, total)
     cumsum = 0
@@ -30,7 +26,6 @@ def weighted_choice(shots: List[int], weights: List[int]) -> int:
 
 
 def get_task_type(task_name: str) -> str:
-    """Public release documentation."""
     task_name_lower = task_name.lower()
     if task_name_lower in [
         'stylized_caption', 'style_aware_caption',
@@ -59,7 +54,6 @@ def get_task_type(task_name: str) -> str:
 
 
 def detect_task_type_from_sample(sample: Dict) -> str:
-    """Public release documentation."""
     answer = sample.get('answer', '') or sample.get('annotation', '')
 
 
@@ -81,7 +75,6 @@ def detect_task_type_from_sample(sample: Dict) -> str:
 
 
 def resolve_image_path(item: Dict, keys: List[str], base_path: str = "") -> str:
-    """Public release documentation."""
     val = None
     for k in keys:
         if item.get(k):
@@ -105,7 +98,6 @@ def resolve_image_path(item: Dict, keys: List[str], base_path: str = "") -> str:
 
 
 def convert_und_task(sample: Dict, image_base_path: str = "", num_demos: int = 2) -> Dict:
-    """Public release documentation."""
     available_demos = sample.get('demos', [])
     
 
@@ -155,7 +147,6 @@ def convert_und_task(sample: Dict, image_base_path: str = "", num_demos: int = 2
 
 
 def convert_planning_task(sample: Dict, image_base_path: str = "") -> Dict:
-    """Public release documentation."""
     raw_images = sample.get('images', [])
     resolved_images = []
 
@@ -239,7 +230,6 @@ def convert_planning_task(sample: Dict, image_base_path: str = "") -> Dict:
 
 
 def convert_visdial_task(sample: Dict, image_base_path: str = "") -> Dict:
-    """Public release documentation."""
     image_id = sample.get('image_id', '')
     caption = sample.get('caption', '')
     dialog = sample.get('dialog', [])
@@ -300,7 +290,6 @@ def convert_visdial_task(sample: Dict, image_base_path: str = "") -> Dict:
 
 
 def convert_sample(sample: Dict, task_type: str, image_base_path: str, num_demos: int) -> Dict:
-    """Public release documentation."""
     # Normalize sample: flatten the query dict if present (for example, Fast Concept Mapping)
     if 'query' in sample and isinstance(sample['query'], dict):
         query = sample['query']
@@ -334,7 +323,6 @@ def convert_dataset(
     max_samples: Optional[int] = None,
     seed: int = 42
 ):
-    """Public release documentation."""
     random.seed(seed)
 
     print(f"Loading: {input_jsonl}")

@@ -1,5 +1,3 @@
-"""Public release module documentation."""
-
 import os
 import sys
 import json
@@ -21,7 +19,6 @@ from public_path_config import DEFAULT_DINO_MODEL
 # ============================================================
 
 class DINOv3Extractor:
-    """Public release documentation."""
 
     def __init__(self, model_name: str = DEFAULT_DINO_MODEL, device: Optional[str] = None):
         from transformers import AutoImageProcessor, AutoModel
@@ -35,7 +32,6 @@ class DINOv3Extractor:
 
     @torch.no_grad()
     def extract(self, image_path: str) -> Optional[torch.Tensor]:
-        """Public release documentation."""
         try:
             img = Image.open(image_path).convert("RGB")
         except Exception as e:
@@ -54,7 +50,6 @@ class DINOv3Extractor:
 
     @torch.no_grad()
     def extract_batch(self, image_paths: list) -> list:
-        """Public release documentation."""
         results = []
         for p in image_paths:
             results.append(self.extract(p))
@@ -62,7 +57,6 @@ class DINOv3Extractor:
 
     @staticmethod
     def cosine_similarity(feat_a: torch.Tensor, feat_b: torch.Tensor) -> float:
-        """Public release documentation."""
         if feat_a is None or feat_b is None:
             return None
         sim = torch.dot(feat_a, feat_b).item()
@@ -75,7 +69,6 @@ class DINOv3Extractor:
 # ============================================================
 
 def resolve_generated_path(raw_path: str, json_file: Path, benchmark_root: Path) -> Optional[str]:
-    """Public release documentation."""
     if not raw_path:
         return None
     p = Path(raw_path)
@@ -101,7 +94,6 @@ def resolve_generated_path(raw_path: str, json_file: Path, benchmark_root: Path)
 
 
 def resolve_reference_path(raw_path: str) -> Optional[str]:
-    """Public release documentation."""
     if not raw_path:
         return None
     p = Path(raw_path)
@@ -122,7 +114,6 @@ def process_result_file(
     overwrite: bool = False,
     dry_run: bool = False,
 ) -> dict:
-    """Public release documentation."""
     print(f"\n{'='*70}")
     print(f"Processing: {json_path}")
 
@@ -213,7 +204,6 @@ def process_result_file(
 # ============================================================
 
 def find_result_files(search_dirs: list) -> list:
-    """Public release documentation."""
     found = []
     for d in search_dirs:
         d = Path(d)

@@ -4,6 +4,9 @@ __pycache__/
 
 .DS_Store
 .ipynb_checkpoints/
+README_preview.html
+release_review/
+case_analysis/
 
 *.log
 logs/
@@ -13,6 +16,14 @@ eval_results_*/
 outputs/
 output_models/
 wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.zip
 *.tar
 *.tar.gz
 

@@ -1,5 +1,3 @@
-"""Public release module documentation."""
-
 import json
 import argparse
 import requests
@@ -32,7 +30,6 @@ def parse_args():
 
 
 def encode_image_to_base64(image_path: str) -> str:
-    """Public release documentation."""
     with open(image_path, "rb") as f:
         return base64.b64encode(f.read()).decode("utf-8")
 
@@ -44,7 +41,6 @@ def call_vllm_judge(
     model: str,
     temperature: float = 0.0
 ) -> str:
-    """Public release documentation."""
 
 
     content = []
@@ -85,7 +81,6 @@ def evaluate_single_edit(
     model: str,
     temperature: float = 0.0
 ) -> Dict:
-    """Public release documentation."""
 
     prompt = f"""You are an expert image editing evaluator. Compare the BEFORE and AFTER images to assess the quality of this edit.
 
@@ -176,7 +171,6 @@ def evaluate_sample(
     model: str,
     temperature: float = 0.0
 ) -> Dict:
-    """Public release documentation."""
 
     sample_id = sample["id"]
     sample_type = sample["type"]
@@ -253,7 +247,6 @@ def select_top_samples(
     top_k: int = 50,
     prioritize_long: bool = True
 ) -> List[Dict]:
-    """Public release documentation."""
 
 
     valid_samples = [e for e in evaluations if e.get("status") == "evaluated"]

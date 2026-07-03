@@ -1,8 +1,5 @@
 # Copyright 2025 Bytedance Ltd. and/or its affiliates.
 # SPDX-License-Identifier: Apache-2.0
-
-"""Public release module documentation."""
-
 import io
 import os
 import random
@@ -20,14 +17,12 @@ PngImagePlugin.MAX_TEXT_CHUNK = MaximumDecompressedSize * MegaByte
 
 
 def get_instruction(instruction_item):
-    """Public release documentation."""
     if isinstance(instruction_item, list):
         return random.choice(instruction_item) if instruction_item else ""
     return instruction_item
 
 
 class ICLGenIterableDataset(InterleavedBaseIterableDataset, ParquetStandardIterableDataset):
-    """Public release documentation."""
 
     def __init__(
         self, dataset_name, transform, tokenizer, vit_transform, 
@@ -73,7 +68,6 @@ class ICLGenIterableDataset(InterleavedBaseIterableDataset, ParquetStandardItera
         target['num_tokens'] += source['num_tokens']
 
     def parse_row(self, row):
-        """Public release documentation."""
         image_num = len(row["image_list"])
         instruction_num = len(row["instruction_list"])
 
@@ -97,7 +91,6 @@ class ICLGenIterableDataset(InterleavedBaseIterableDataset, ParquetStandardItera
             raise ValueError(f"Invalid ICL format: {image_num} images, {instruction_num} instructions")
 
     def _parse_t2i_icl(self, row, num_samples):
-        """Public release documentation."""
         # 1. Process Query first to check budget
         query_data = self._init_data()
         query_prompt = get_instruction(row["instruction_list"][-1])
@@ -170,7 +163,6 @@ class ICLGenIterableDataset(InterleavedBaseIterableDataset, ParquetStandardItera
         return final_data
 
     def _parse_i2i_icl(self, row, num_samples):
-        """Public release documentation."""
         # 1. Process Query
         query_data = self._init_data()
         
@@ -274,7 +266,6 @@ class ICLGenIterableDataset(InterleavedBaseIterableDataset, ParquetStandardItera
         return final_data
 
     def _parse_visualcloze_g_icl(self, row, num_samples):
-        """Public release documentation."""
         num_inputs = row["num_inputs"]
         images_per_sample = num_inputs + 1
 

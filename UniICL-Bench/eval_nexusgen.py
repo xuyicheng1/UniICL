@@ -1,4 +1,3 @@
-"""Public release module documentation."""
 import os
 import sys
 import json
@@ -25,7 +24,6 @@ import utils.judge
 
 
 class NexusGenInferencer:
-    """Public release documentation."""
 
     def __init__(
         self,
@@ -75,7 +73,6 @@ class NexusGenInferencer:
         print("Nexus-Gen V2 loaded successfully!")
 
     def _get_generation_decoder(self):
-        """Public release documentation."""
         if self._generation_decoder is None:
             from modeling.decoder.generation_decoder import NexusGenGenerationDecoder
             self._generation_decoder = NexusGenGenerationDecoder(
@@ -88,7 +85,6 @@ class NexusGenInferencer:
         return self._generation_decoder
 
     def _get_editing_decoder(self):
-        """Public release documentation."""
         if self._editing_decoder is None:
             from modeling.decoder.editing_decoder import NexusGenEditingDecoder
             self._editing_decoder = NexusGenEditingDecoder(
@@ -102,7 +98,6 @@ class NexusGenInferencer:
         return self._editing_decoder
 
     def _bound_image(self, image: Image.Image) -> Image.Image:
-        """Public release documentation."""
         resized_height, resized_width = self.smart_resize(
             image.height,
             image.width,
@@ -112,7 +107,6 @@ class NexusGenInferencer:
         return image.resize((resized_width, resized_height))
 
     def get_processed_image_size(self, image: Image.Image) -> tuple:
-        """Public release documentation."""
 
 
 
@@ -130,7 +124,6 @@ class NexusGenInferencer:
         return (resized_width, resized_height)
     
     def get_bbox_normalization_size(self, image: Image.Image, bbox_raw: list = None) -> tuple:
-        """Public release documentation."""
 
         orig_w, orig_h = image.size
         proc_w, proc_h = self.get_processed_image_size(image)
@@ -159,7 +152,6 @@ class NexusGenInferencer:
         return (proc_w, proc_h, "processed_fallback")
 
     def _get_image_embedding_for_edit(self, image: Image.Image, target_size=(504, 504)):
-        """Public release documentation."""
         image = image.resize(target_size, Image.BILINEAR)
         inputs = self.processor.image_processor(
             images=[image], videos=None, return_tensors='pt', do_resize=False
@@ -184,7 +176,6 @@ class NexusGenInferencer:
         seed: int = 42,
         **kwargs
     ) -> List[Any]:
-        """Public release documentation."""
 
 
 
@@ -327,7 +318,6 @@ class NexusGenInferencer:
 
 
 def parse_bbox(text):
-    """Public release documentation."""
     import re
     pattern = r'\[?\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\]?'
     match = re.search(pattern, text)
@@ -341,7 +331,6 @@ def parse_bbox(text):
 
 
 def compute_iou(box1, box2):
-    """Public release documentation."""
     x1 = max(box1[0], box2[0])
     y1 = max(box1[1], box2[1])
     x2 = min(box1[2], box2[2])
@@ -358,7 +347,6 @@ def compute_iou(box1, box2):
 
 
 def normalize_bbox_adaptive(bbox_raw, img_width, img_height, proc_width, proc_height):
-    """Public release documentation."""
     if bbox_raw is None:
         return None, "none"
     
@@ -410,7 +398,6 @@ def normalize_bbox_adaptive(bbox_raw, img_width, img_height, proc_width, proc_he
 
 
 def eval_grounding_nexusgen(inferencer, data_path, image_dir, output_path, num_demos=3):
-    """Public release documentation."""
     from utils.icl import build_icl_input
     
     print(f"\n=== Evaluating Visual Grounding for NexusGen ({num_demos}-shot) ===")

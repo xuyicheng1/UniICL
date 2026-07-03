@@ -1,4 +1,3 @@
-"""Public release module documentation."""
 import os
 import json
 import argparse
@@ -14,6 +13,7 @@ import requests
 import numpy as np
 from scipy.stats import spearmanr, pearsonr
 from bert_score import score as bert_score
+from safetensors import safe_open
 from safetensors.torch import load_file
 
 
@@ -52,7 +52,6 @@ JUDGE_MODEL = DEFAULT_JUDGE_MODEL
 
 
 def call_vllm_judge(prompt: str, image_path=None, max_tokens: int = 1024) -> str:
-    """Public release documentation."""
     messages = [{"role": "user", "content": []}]
 
 
@@ -93,7 +92,6 @@ def call_vllm_judge(prompt: str, image_path=None, max_tokens: int = 1024) -> str
 
 
 class SafeInterleaveInferencer(InterleaveInferencer):
-    """Public release documentation."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -101,7 +99,6 @@ class SafeInterleaveInferencer(InterleaveInferencer):
         self.device = next(self.model.language_model.model.embed_tokens.parameters()).device
 
     def _to_device(self, data):
-        """Public release documentation."""
         if isinstance(data, dict):
             return {k: self._to_device(v) for k, v in data.items()}
         elif isinstance(data, torch.Tensor):
@@ -112,7 +109,6 @@ class SafeInterleaveInferencer(InterleaveInferencer):
             return data
 
     def _parse_understanding_icl_for_capm(self, input_lists):
-        """Public release documentation."""
         turns = []
         cur_turn = None
 
@@ -426,7 +422,6 @@ class SafeInterleaveInferencer(InterleaveInferencer):
         timestep_shift=3.0,
         enable_taylorseer=False,
     ):
-        """Public release documentation."""
         past_key_values = gen_context['past_key_values']
         kv_lens = gen_context['kv_lens']
         ropes = gen_context['ropes']
@@ -506,7 +501,6 @@ class SafeInterleaveInferencer(InterleaveInferencer):
         enable_taylorseer=False,
         num_demos=0,
     ):
-        """Public release documentation."""
         from copy import deepcopy
         from data.data_utils import pil_img2rgb
         from inferencer import VLM_THINK_SYSTEM_PROMPT, GEN_THINK_SYSTEM_PROMPT
@@ -683,8 +677,14 @@ class SafeInterleaveInferencer(InterleaveInferencer):
         return output_list
 
 
-def load_bagel_model(model_path, base_model_path=None, use_mixed_weights=False, enable_offload=False, enable_capm=True):
-    """Public release documentation."""
+def load_bagel_model(
+    model_path,
+    base_model_path=None,
+    use_mixed_weights=False,
+    enable_offload=False,
+    enable_capm=True,
+    capm_inject_layers=None,
+):
 
     def _remap_legacy_prism_keys(state_dict):
         """Map legacy PRISM checkpoint keys onto the renamed CAPM module."""
@@ -719,6 +719,67 @@ def load_bagel_model(model_path, base_model_path=None, use_mixed_weights=False, 
             )
         return state_dict
 
+    def _load_checkpoint_streaming(model, checkpoint_path, capm_gate_remap=None):
+        model_state = model.state_dict()
+        loaded_keys = set()
+        unexpected_keys = []
+        remapped_count = 0
+        skipped_count = 0
+        skipped_unused_capm_gates = 0
+        shape_mismatch = []
+
+        with safe_open(checkpoint_path, framework="pt", device="cpu") as f:
+            for key in f.keys():
+                load_key = key
+                if key.startswith("prism."):
+                    candidate = "capm." + key[len("prism."):]
+                    if candidate in model_state:
+                        load_key = candidate
+                        remapped_count += 1
+                    elif key in model_state:
+                        skipped_count += 1
+                    else:
+                        load_key = candidate
+
+                if capm_gate_remap is not None:
+                    gate_match = re.match(r"^capm\.gates\.(\d+)\.(.+)$", load_key)
+                    if gate_match:
+                        old_gate_idx = int(gate_match.group(1))
+                        new_gate_idx = capm_gate_remap.get(old_gate_idx)
+                        if new_gate_idx is None:
+                            skipped_unused_capm_gates += 1
+                            continue
+                        load_key = f"capm.gates.{new_gate_idx}.{gate_match.group(2)}"
+
+                if load_key not in model_state:
+                    unexpected_keys.append(load_key)
+                    continue
+
+                tensor = f.get_tensor(key)
+                target = model_state[load_key]
+                if tuple(tensor.shape) != tuple(target.shape):
+                    shape_mismatch.append((load_key, tuple(tensor.shape), tuple(target.shape)))
+                    continue
+
+                if tensor.dtype != target.dtype:
+                    tensor = tensor.to(dtype=target.dtype)
+                with torch.no_grad():
+                    target.copy_(tensor)
+                loaded_keys.add(load_key)
+
+        if remapped_count > 0:
+            print(
+                f"  Remapped {remapped_count} legacy PRISM keys to CAPM keys"
+                + (f" ({skipped_count} skipped due to existing capm.* keys)" if skipped_count > 0 else "")
+            )
+        if shape_mismatch:
+            print(f"  Shape mismatches skipped: {len(shape_mismatch)}")
+        if skipped_unused_capm_gates:
+            print(f"  Skipped unused CAPM gate tensors: {skipped_unused_capm_gates}")
+
+        missing_keys = [key for key in model_state.keys() if key not in loaded_keys]
+        return missing_keys, unexpected_keys
+
     config_path = base_model_path if (use_mixed_weights and base_model_path) else model_path
 
     print(f"Loading model configs from {config_path}...")
@@ -743,17 +804,47 @@ def load_bagel_model(model_path, base_model_path=None, use_mixed_weights=False, 
 
 
     capm_config = None
+    capm_gate_remap = None
     capm_config_path = os.path.join(model_path, "capm_config.json")
+    legacy_prism_config_path = os.path.join(model_path, "prism_config.json")
+    if not os.path.exists(capm_config_path) and os.path.exists(legacy_prism_config_path):
+        capm_config_path = legacy_prism_config_path
     if not enable_capm:
-        print("⏭️ CAPM disabled by --no-capm flag, skipping CAPM config loading")
+        print("[SKIP] CAPM disabled by --no-capm flag, skipping CAPM config loading")
     elif os.path.exists(capm_config_path):
         print(f"Loading CAPM config from {capm_config_path}...")
         with open(capm_config_path, 'r') as f:
             capm_dict = json.load(f)
-        capm_config = CapmConfig(**capm_dict)
-        print(f"✅ CAPM config loaded: d_capm={capm_config.d_capm}, num_inject_layers={capm_config.num_inject_layers}")
+        trained_num_inject_layers = int(capm_dict.get("num_inject_layers", 0))
+        if capm_inject_layers is not None:
+            capm_inject_layers = int(capm_inject_layers)
+            if capm_inject_layers <= 0:
+                capm_config = None
+                print("[SKIP] capm_inject_layers <= 0, CAPM disabled")
+            else:
+                if capm_inject_layers > trained_num_inject_layers:
+                    print(
+                        f"[WARN] capm_inject_layers={capm_inject_layers} > trained gates "
+                        f"({trained_num_inject_layers}), using all {trained_num_inject_layers}"
+                    )
+                    capm_inject_layers = trained_num_inject_layers
+                start_gate = trained_num_inject_layers - capm_inject_layers
+                capm_gate_remap = {
+                    old_idx: old_idx - start_gate
+                    for old_idx in range(start_gate, trained_num_inject_layers)
+                }
+                capm_dict["num_inject_layers"] = capm_inject_layers
+        if capm_config is None and (capm_inject_layers is None or int(capm_inject_layers) > 0):
+            capm_config = CapmConfig(**capm_dict)
+        if capm_config is None:
+            print("[OK] CAPM config not loaded")
+        else:
+            print(f"[OK] CAPM config loaded: d_capm={capm_config.d_capm}, num_inject_layers={capm_config.num_inject_layers}")
     else:
-        print(f"⚠️ No capm_config.json found at {capm_config_path}, CAPM disabled")
+        print(
+            f"[WARN] No capm_config.json or legacy prism_config.json found in {model_path}, "
+            "CAPM disabled"
+        )
 
     # Bagel config
     config = BagelConfig(
@@ -778,10 +869,15 @@ def load_bagel_model(model_path, base_model_path=None, use_mixed_weights=False, 
     vit_transform = ImageTransform(980, 224, 14)
 
 
-    language_model = Qwen2ForCausalLM(llm_config)
-    vit_model = SiglipVisionModel(vit_config)
-    model = Bagel(language_model, vit_model, config)
-    model.vit_model.vision_model.embeddings.convert_conv2d_to_linear(vit_config, meta=False)
+    default_dtype = torch.get_default_dtype()
+    torch.set_default_dtype(torch.bfloat16)
+    try:
+        language_model = Qwen2ForCausalLM(llm_config)
+        vit_model = SiglipVisionModel(vit_config)
+        model = Bagel(language_model, vit_model, config)
+        model.vit_model.vision_model.embeddings.convert_conv2d_to_linear(vit_config, meta=False)
+    finally:
+        torch.set_default_dtype(default_dtype)
 
     # ========================================
 
@@ -795,14 +891,11 @@ def load_bagel_model(model_path, base_model_path=None, use_mixed_weights=False, 
             base_checkpoint = os.path.join(base_model_path, "model.safetensors")
 
         print(f"Step 1: Loading BASE weights from {base_checkpoint}...")
-        base_state_dict = _load_checkpoint_state_dict(base_checkpoint)
-        missing_keys, unexpected_keys = model.load_state_dict(base_state_dict, strict=False)
-        print(f"  Base weights loaded: {len(base_state_dict)} keys")
+        missing_keys, unexpected_keys = _load_checkpoint_streaming(model, base_checkpoint, capm_gate_remap=capm_gate_remap)
         if missing_keys:
             print(f"  Missing keys: {len(missing_keys)}")
         if unexpected_keys:
             print(f"  Unexpected keys: {len(unexpected_keys)}")
-        del base_state_dict
 
 
         finetuned_checkpoint = os.path.join(model_path, "ema.safetensors")
@@ -810,14 +903,11 @@ def load_bagel_model(model_path, base_model_path=None, use_mixed_weights=False, 
             finetuned_checkpoint = os.path.join(model_path, "model.safetensors")
 
         print(f"Step 2: Loading FINETUNED weights from {finetuned_checkpoint}...")
-        finetuned_state_dict = _load_checkpoint_state_dict(finetuned_checkpoint)
-        missing_keys, unexpected_keys = model.load_state_dict(finetuned_state_dict, strict=False)
-        print(f"  Finetuned weights loaded: {len(finetuned_state_dict)} keys (overwriting Und parts)")
+        missing_keys, unexpected_keys = _load_checkpoint_streaming(model, finetuned_checkpoint, capm_gate_remap=capm_gate_remap)
         if missing_keys:
             print(f"  Missing keys after finetuned load: {len(missing_keys)}")
         if unexpected_keys:
             print(f"  Unexpected keys after finetuned load: {len(unexpected_keys)}")
-        del finetuned_state_dict
 
     else:
 
@@ -826,13 +916,11 @@ def load_bagel_model(model_path, base_model_path=None, use_mixed_weights=False, 
             checkpoint_path = os.path.join(model_path, "model.safetensors")
 
         print(f"Loading checkpoint from {checkpoint_path}...")
-        state_dict = _load_checkpoint_state_dict(checkpoint_path)
-        missing_keys, unexpected_keys = model.load_state_dict(state_dict, strict=False)
+        missing_keys, unexpected_keys = _load_checkpoint_streaming(model, checkpoint_path, capm_gate_remap=capm_gate_remap)
         if missing_keys:
             print(f"  Missing keys: {len(missing_keys)}")
         if unexpected_keys:
             print(f"  Unexpected keys: {len(unexpected_keys)}")
-        del state_dict
 
     print("Moving model to CUDA...")
     model = model.to(device='cuda', dtype=torch.bfloat16)
@@ -842,7 +930,6 @@ def load_bagel_model(model_path, base_model_path=None, use_mixed_weights=False, 
 
 
 def build_icl_input(demos, image_dir, target_image_path, target_question):
-    """Public release documentation."""
     input_list = []
 
 
@@ -868,7 +955,6 @@ def build_icl_input(demos, image_dir, target_image_path, target_question):
 
 
 def compute_iou(box1, box2):
-    """Public release documentation."""
 
     x1 = max(box1[0], box2[0])
     y1 = max(box1[1], box2[1])
@@ -891,7 +977,6 @@ def compute_iou(box1, box2):
 
 
 def parse_bbox(text):
-    """Public release documentation."""
     import re
 
     pattern = r'\[?\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\]?'
@@ -906,7 +991,6 @@ def parse_bbox(text):
 
 
 def normalize_bbox(bbox, image_width, image_height):
-    """Public release documentation."""
     if bbox is None:
         return None
 
@@ -929,7 +1013,6 @@ def normalize_bbox(bbox, image_width, image_height):
 
 
 def parse_option_label(text, valid_labels, strict_action=False):
-    """Public release documentation."""
     if not text:
         return None
 
@@ -1126,9 +1209,9 @@ def main():
         if k <= 0:
 
             model.capm = None
-            print(f"⏭️ --capm-inject-layers=0, CAPM disabled")
+            print(f"[SKIP] --capm-inject-layers=0, CAPM disabled")
         elif k > trained_gates:
-            print(f"⚠️ --capm-inject-layers={k} > trained gates ({trained_gates}), using all {trained_gates}")
+            print(f"[WARN] --capm-inject-layers={k} > trained gates ({trained_gates}), using all {trained_gates}")
         elif k < trained_gates:
 
             import torch.nn as nn
@@ -1151,9 +1234,9 @@ def main():
         print(f"\nLoading HPSv3 model from {args.hps_checkpoint}...")
         hps_model = load_hpsv3_model(args.hps_checkpoint)
         if hps_model:
-            print("✅ HPSv3 model loaded successfully")
+            print("[OK] HPSv3 model loaded successfully")
         else:
-            print("⚠️ HPSv3 model not loaded, Instructional Generation scoring will be skipped")
+            print("[WARN] HPSv3 model not loaded, Instructional Generation scoring will be skipped")
 
 
     qalign_model = None
@@ -1162,9 +1245,9 @@ def main():
         from utils.scoring import load_qalign_model
         try:
             qalign_model = load_qalign_model(DEFAULT_QALIGN_MODEL)
-            print("✅ Q-Align model loaded successfully")
+            print("[OK] Q-Align model loaded successfully")
         except Exception as e:
-            print(f"⚠️ Q-Align model not loaded: {e}")
+            print(f"[WARN] Q-Align model not loaded: {e}")
 
 
     if args.task == "all":
@@ -1198,7 +1281,7 @@ def main():
         else:
             raise ValueError(f"Unknown task: {args.task}")
 
-    print(f"\n✅ Evaluation completed! Results saved to {output_dir}")
+    print(f"\n[OK] Evaluation completed! Results saved to {output_dir}")
 
 
 if __name__ == "__main__":

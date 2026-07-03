@@ -1,8 +1,5 @@
 # Copyright 2025 Bytedance Ltd. and/or its affiliates.
 # SPDX-License-Identifier: Apache-2.0
-
-"""Public release module documentation."""
-
 import json
 import os
 import traceback
@@ -20,7 +17,6 @@ PngImagePlugin.MAX_TEXT_CHUNK = MaximumDecompressedSize * MegaByte
 
 
 class SftJSONLIterableDatasetWithGen(SftJSONLIterableDataset):
-    """Public release documentation."""
 
     def __init__(
         self, dataset_name, transform, tokenizer, frame_sampler,
@@ -40,7 +36,6 @@ class SftJSONLIterableDatasetWithGen(SftJSONLIterableDataset):
         )
 
     def change_format(self, data, num_images):
-        """Public release documentation."""
         elements = []
         image_idx = 0
         for conv_idx, conversation in enumerate(data['conversations']):
@@ -182,7 +177,6 @@ class SftJSONLIterableDatasetWithGen(SftJSONLIterableDataset):
         return elements
 
     def __iter__(self):
-        """Public release documentation."""
         data_paths_per_worker, worker_id = self.get_data_paths_per_worker()
         if self.data_status is not None:
             row_start_id = self.data_status[worker_id] + 1

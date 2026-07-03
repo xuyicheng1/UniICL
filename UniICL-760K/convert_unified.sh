@@ -7,15 +7,32 @@ NUM_WORKERS="${UNICL_CONVERT_NUM_WORKERS:-16}"
 ROWS_PER_FILE="${UNICL_CONVERT_ROWS_PER_FILE:-500}"
 SELECTED_TASKS=""
 
+show_usage() {
+    cat <<'EOF'
+Usage: bash convert_unified.sh [--tasks task1,task2,...]
+
+Convert the released UniICL-760K annotations into the JSONL and Parquet
+artifacts consumed by the UniICL training pipeline.
+
+Examples:
+  bash convert_unified.sh
+  bash convert_unified.sh --tasks visual_grounding,scene_reasoning,instructional_generation
+EOF
+}
+
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        -h|--help)
+            show_usage
+            exit 0
+            ;;
         --tasks)
             SELECTED_TASKS="$2"
             shift 2
             ;;
         *)
             echo "Unknown option: $1"
-            echo "Usage: $0 [--tasks task1,task2,...]"
+            show_usage
             exit 1
             ;;
     esac

@@ -1,5 +1,3 @@
-"""Public release module documentation."""
-
 from .scoring import (
     load_qalign_model,
     compute_qalign_score,

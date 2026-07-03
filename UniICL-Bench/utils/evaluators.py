@@ -42,7 +42,6 @@ from .parsing import (
 from .scoring import compute_qalign_score, compute_hpsv3_score, compute_clip_score, load_clip_model, load_hpsv3_model
 
 def eval_grounding(inferencer, data_path, image_dir, output_path, num_demos=3):
-    """Public release documentation."""
     print(f"\n=== Evaluating Visual Grounding ({num_demos}-shot) ===")
 
     with open(data_path, 'r') as f:
@@ -142,7 +141,7 @@ def eval_grounding(inferencer, data_path, image_dir, output_path, num_demos=3):
         print(f"  Failed samples: {failed_count}")
         print(f"  Failure rate: {failure_rate:.2%}")
         if failure_rate > 0.1:
-            print(f"\n⚠️  WARNING: High failure rate ({failure_rate:.2%})!")
+            print(f"\n[WARN]  WARNING: High failure rate ({failure_rate:.2%})!")
             print("Failed samples:")
             for r in results:
                 if r.get('inference_failed'):
@@ -165,7 +164,6 @@ def eval_grounding(inferencer, data_path, image_dir, output_path, num_demos=3):
 
 
 def eval_attr_rec_gen(inferencer, data_path, image_dir, output_path, num_demos=3):
-    """Public release documentation."""
     print(f"\n=== Evaluating Attribute Recognition ({num_demos}-shot) ===")
     
     with open(data_path, 'r') as f:
@@ -279,7 +277,7 @@ def eval_attr_rec_gen(inferencer, data_path, image_dir, output_path, num_demos=3
         print(f"  Failed samples: {failed_count}")
         print(f"  Failure rate: {failure_rate:.2%}")
         if failure_rate > 0.1:
-            print(f"\n⚠️  WARNING: High failure rate ({failure_rate:.2%})!")
+            print(f"\n[WARN]  WARNING: High failure rate ({failure_rate:.2%})!")
             print("Failed samples:")
             for r in results:
                 if r.get('inference_failed'):
@@ -302,7 +300,6 @@ def eval_attr_rec_gen(inferencer, data_path, image_dir, output_path, num_demos=3
 
 
 def eval_vqa_gen(inferencer, data_path, image_dir, output_path, num_demos=3):
-    """Public release documentation."""
     print(f"\n=== Evaluating Scene Reasoning ({num_demos}-shot) ===")
 
     with open(data_path, 'r') as f:
@@ -483,7 +480,7 @@ def eval_vqa_gen(inferencer, data_path, image_dir, output_path, num_demos=3):
         print(f"  Failed samples: {failed_count}")
         print(f"  Failure rate: {failure_rate:.2%}")
         if failure_rate > 0.1:
-            print(f"\n⚠️  WARNING: High failure rate ({failure_rate:.2%})!")
+            print(f"\n[WARN]  WARNING: High failure rate ({failure_rate:.2%})!")
             print("Failed samples:")
             for r in results:
                 if r.get('inference_failed'):
@@ -506,7 +503,6 @@ def eval_vqa_gen(inferencer, data_path, image_dir, output_path, num_demos=3):
 
 
 def eval_caption_styled(inferencer, data_path, image_dir, output_path, num_demos=3):
-    """Public release documentation."""
     print(f"\n=== Evaluating Style-Aware Caption ({num_demos}-shot) ===")
 
     with open(data_path, 'r') as f:
@@ -678,7 +674,7 @@ def eval_caption_styled(inferencer, data_path, image_dir, output_path, num_demos
         print(f"  Failed samples: {failed_count}")
         print(f"  Failure rate: {failure_rate:.2%}")
         if failure_rate > 0.1:
-            print(f"\n⚠️  WARNING: High failure rate ({failure_rate:.2%})!")
+            print(f"\n[WARN]  WARNING: High failure rate ({failure_rate:.2%})!")
             print("Failed samples:")
             for r in results:
                 if r.get('inference_failed'):
@@ -701,7 +697,6 @@ def eval_caption_styled(inferencer, data_path, image_dir, output_path, num_demos
 
 
 def eval_t2i(inferencer, data_path, image_dir, output_path, num_demos=3, hps_model=None, gen_output_dir=None):
-    """Public release documentation."""
     print(f"\n=== Evaluating Instructional Generation ({num_demos}-shot) ===")
 
     with open(data_path, 'r') as f:
@@ -807,7 +802,6 @@ def eval_t2i(inferencer, data_path, image_dir, output_path, num_demos=3, hps_mod
 
 
 def eval_i2i_editing(inferencer, data_path, image_dir, output_path, num_demos=3, gen_output_dir=None):
-    """Public release documentation."""
     print(f"\n=== Evaluating Image Manipulation ({num_demos}-shot) ===")
 
     with open(data_path, 'r') as f:
@@ -1014,7 +1008,6 @@ def eval_i2i_editing(inferencer, data_path, image_dir, output_path, num_demos=3,
 
 
 def eval_aesthetic_assessment(inferencer, data_path, image_dir, output_path, num_demos=3):
-    """Public release documentation."""
     print(f"\n=== Evaluating Aesthetic Assessment ({num_demos}-shot) ===")
 
     with open(data_path, 'r') as f:
@@ -1147,7 +1140,7 @@ def eval_aesthetic_assessment(inferencer, data_path, image_dir, output_path, num
         print(f"  Failed samples: {failed_count}")
         print(f"  Failure rate: {failure_rate:.2%}")
         if failure_rate > 0.1:
-            print(f"\n⚠️  WARNING: High failure rate ({failure_rate:.2%})!")
+            print(f"\n[WARN]  WARNING: High failure rate ({failure_rate:.2%})!")
             print("Failed samples:")
             for r in results:
                 if r.get('inference_failed'):
@@ -1171,7 +1164,6 @@ def eval_aesthetic_assessment(inferencer, data_path, image_dir, output_path, num
 
 
 def eval_authenticity_detection(inferencer, data_path, image_dir, output_path, num_demos=3):
-    """Public release documentation."""
     print(f"\n=== Evaluating Forgery Detection ({num_demos}-shot) ===")
 
     with open(data_path, 'r') as f:
@@ -1306,7 +1298,7 @@ def eval_authenticity_detection(inferencer, data_path, image_dir, output_path, n
         print(f"  Failed samples: {failed_count}")
         print(f"  Failure rate: {failure_rate:.2%}")
         if failure_rate > 0.1:
-            print(f"\n⚠️  WARNING: High failure rate ({failure_rate:.2%})!")
+            print(f"\n[WARN]  WARNING: High failure rate ({failure_rate:.2%})!")
             print("Failed samples:")
             for r in results:
                 if r.get('inference_failed'):
@@ -1329,14 +1321,13 @@ def eval_authenticity_detection(inferencer, data_path, image_dir, output_path, n
 
 
 def eval_image_perfection(inferencer, data_path, image_dir, output_path, num_demos=3, qalign_model=None, gen_output_dir=None, skip_scoring=False, degraded_dir=None, gt_dir=None):
-    """Public release documentation."""
 
     actual_degraded_dir = degraded_dir if degraded_dir is not None else image_dir
     actual_gt_dir = gt_dir if gt_dir is not None else image_dir
 
     if skip_scoring:
         print(f"\n=== Generating Images for Visual Refinement ({num_demos}-shot) ===")
-        print("⚠️  Scoring skipped - use score_perfection_images.py to score later")
+        print("[WARN]  Scoring skipped - use score_perfection_images.py to score later")
     else:
         print(f"\n=== Evaluating Visual Refinement with Q-Align ({num_demos}-shot) ===")
 
@@ -1492,10 +1483,10 @@ def eval_image_perfection(inferencer, data_path, image_dir, output_path, num_dem
     mean_efficiency = total_efficiency / valid_count if valid_count > 0 else 0.0
 
     if skip_scoring:
-        print(f"\n✅ Image generation completed!")
+        print(f"\n[OK] Image generation completed!")
         print(f"Generated images saved to: {gen_output_dir}")
         print(f"Total generated: {len([r for r in results if r['generated_path']])} / {len(data)}")
-        print(f"\n⏭️  Next step: Run scoring with:")
+        print(f"\n[SKIP]  Next step: Run scoring with:")
         print(f"   python score_perfection_images.py \\")
         print(f"       --generated-dir {gen_output_dir} \\")
         print(f"       --data-path {data_path} \\")
@@ -1522,7 +1513,6 @@ def eval_image_perfection(inferencer, data_path, image_dir, output_path, num_dem
 
 
 def _extract_label_from_text(text, options):
-    """Public release documentation."""
     if not text:
         return None
 
@@ -1539,7 +1529,6 @@ def _extract_label_from_text(text, options):
 
 
 def eval_fcb_classification(inferencer, data_path, image_dir, output_path, num_demos=2):
-    """Public release documentation."""
     print(f"\n=== Evaluating Fast Concept Mapping ===")
 
     with open(data_path, "r") as f:
@@ -1640,7 +1629,7 @@ def eval_fcb_classification(inferencer, data_path, image_dir, output_path, num_d
         print(f"  Failed samples: {failed_count}")
         print(f"  Failure rate: {failure_rate:.2%}")
         if failure_rate > 0.1:
-            print(f"\n⚠️  WARNING: High failure rate ({failure_rate:.2%})!")
+            print(f"\n[WARN]  WARNING: High failure rate ({failure_rate:.2%})!")
             print("Failed samples:")
             for r in results:
                 if r.get('inference_failed'):
@@ -1660,7 +1649,6 @@ def eval_fcb_classification(inferencer, data_path, image_dir, output_path, num_d
 
 
 def eval_fci_t2i(inferencer, data_path, image_dir, output_path, num_demos=3, gen_output_dir=None):
-    """Public release documentation."""
     print(f"\n=== Evaluating Fast Concept Generation ===")
 
     with open(data_path, "r") as f:
@@ -1866,7 +1854,6 @@ def eval_fci_t2i(inferencer, data_path, image_dir, output_path, num_demos=3, gen
 
 
 def eval_planning(inferencer, data_path, image_dir, output_path, num_demos=0):
-    """Public release documentation."""
     print(f"\n=== Evaluating World-Aware Planning (MCQ) ===")
 
     with open(data_path, 'r') as f:
@@ -2062,7 +2049,7 @@ def eval_planning(inferencer, data_path, image_dir, output_path, num_demos=0):
         print(f"  Failed samples: {failed_count}")
         print(f"  Failure rate: {failure_rate:.2%}")
         if failure_rate > 0.1:
-            print(f"\n⚠️  WARNING: High failure rate ({failure_rate:.2%})!")
+            print(f"\n[WARN]  WARNING: High failure rate ({failure_rate:.2%})!")
             print("Failed samples:")
             for r in results:
                 if r.get('inference_failed'):
@@ -2083,7 +2070,6 @@ def eval_planning(inferencer, data_path, image_dir, output_path, num_demos=0):
 
 
 def eval_visualcloze_g(inferencer, data_path, image_dir, output_path, num_demos=8, gen_output_dir=None, **kwargs):
-    """Public release documentation."""
     # Ignore legacy kwargs (e.g., eval_mode) to keep compatibility with existing callers.
     _ = kwargs
 
@@ -2154,9 +2140,9 @@ def eval_visualcloze_g(inferencer, data_path, image_dir, output_path, num_demos=
 
         base = Path(image_dir)
         candidates = [
-            base / raw,                              # e.g. /root/images/T2I/xxx.png
-            base / str(sample_id) / raw,            # e.g. /root/<id>/images/T2I/xxx.png
-            base / "Gen" / raw,                     # e.g. /root/Gen/images/T2I/xxx.png
+            base / raw,                              # e.g. /path/to/images/T2I/xxx.png
+            base / str(sample_id) / raw,            # e.g. /path/to/<id>/images/T2I/xxx.png
+            base / "Gen" / raw,                     # e.g. /path/to/Gen/images/T2I/xxx.png
         ]
         for p in candidates:
             if p.exists():
@@ -2399,7 +2385,6 @@ def eval_visualcloze_g(inferencer, data_path, image_dir, output_path, num_demos=
 
 
 def eval_visualcloze_u(inferencer, data_path, image_dir, output_path, num_demos=8, gen_output_dir=None):
-    """Public release documentation."""
     print(f"\n=== Evaluating Analogical Inference ({num_demos}-shot) ===")
 
 
@@ -2792,7 +2777,6 @@ def eval_visualcloze_u(inferencer, data_path, image_dir, output_path, num_demos=
 
 
 def eval_chain_of_editing(inferencer, data_path, image_dir, output_path, num_demos=0, gen_output_dir=None):
-    """Public release documentation."""
     print(f"\n=== Evaluating Chain-of-Editing (Cumulative Preservation) ===")
 
     with open(data_path, "r") as f:

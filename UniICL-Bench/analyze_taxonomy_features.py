@@ -576,11 +576,11 @@ def truncate_capm_gates(model, num_inject_layers: Optional[int]) -> None:
     k = num_inject_layers
     if k <= 0:
         model.capm = None
-        print("⏭️ --capm-inject-layers=0, CAPM disabled")
+        print("[SKIP] --capm-inject-layers=0, CAPM disabled")
         return
     if k > trained_gates:
         print(
-            f"⚠️ --capm-inject-layers={k} > trained gates ({trained_gates}), using all {trained_gates}"
+            f"[WARN] --capm-inject-layers={k} > trained gates ({trained_gates}), using all {trained_gates}"
         )
         return
     if k < trained_gates:
@@ -1140,7 +1140,7 @@ def main() -> None:
         truncate_capm_gates(model, args.capm_inject_layers)
     elif args.capm_ablation_mode != "none":
         print(
-            f"⚠️ CAPM ablation mode '{args.capm_ablation_mode}' requested, "
+            f"[WARN] CAPM ablation mode '{args.capm_ablation_mode}' requested, "
             "but CAPM is disabled or unavailable."
         )
 

@@ -184,7 +184,7 @@ class ModelArguments:
         metadata={"help": "Gain multiplier for operator (near-identity init)."}
     )
     capm_apply_to_demo_tokens: bool = field(
-        default=False,
+        default=True,
         metadata={"help": "Whether CAPM routes/gates demo tokens in addition to query tokens."}
     )
     capm_gate_only: bool = field(

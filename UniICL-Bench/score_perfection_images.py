@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Public release module documentation."""
 import json
 import os
 import sys

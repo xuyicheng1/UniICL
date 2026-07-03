@@ -58,7 +58,7 @@ class HPSv3RewardInferencer():
         assert padding_side in ['right', 'left']
         if sequences.shape[1] >= max_len:
             return sequences, attention_mask
-        
+
         pad_len = max_len - sequences.shape[1]
         padding = (0, pad_len) if padding_side == 'right' else (pad_len, 0)
 
@@ -66,7 +66,7 @@ class HPSv3RewardInferencer():
         attention_mask_padded = torch.nn.functional.pad(attention_mask, padding, 'constant', 0)
 
         return sequences_padded, attention_mask_padded
-    
+
     def _prepare_input(self, data):
         """
         Prepare `inputs` before feeding them to the model, converting them to tensors if they are not already and
@@ -86,7 +86,7 @@ class HPSv3RewardInferencer():
             #     kwargs.update({"dtype": self.accelerator.state.deepspeed_plugin.hf_ds_config.dtype()})
             return data.to(**kwargs)
         return data
-    
+
     def _prepare_inputs(self, inputs):
         """
         Prepare `inputs` before feeding them to the model, converting them to tensors if they are not already and
@@ -140,7 +140,7 @@ class HPSv3RewardInferencer():
         return batch
 
     def reward(self, image_paths, prompts):
-        
+
         batch = self.prepare_batch(image_paths, prompts)
         rewards = self.model(
             return_dict=True,
@@ -151,8 +151,8 @@ class HPSv3RewardInferencer():
 
 
 if __name__ == "__main__":
-    config_path = '/preflab/shuiyunhao/tasks/HPSv3_official/hpsv3/config/HPSv3_7B.yaml'
-    checkpoint_path = '/preflab/shuiyunhao/tasks/HPSv3_official/checkpoints/HPSv3_7B/model.pth'
+    config_path = '/path/to/HPSv3_7B.yaml'
+    checkpoint_path = '/path/to/HPSv3_7B/model.pth'
     device = 'cuda'
     dtype = torch.bfloat16
     inferencer = HPSv3RewardInferencer(config_path, checkpoint_path, differentiable=True, device=device)
@@ -209,4 +209,3 @@ if __name__ == "__main__":
             print("Different outputs")
     else:
         print("Shape mismatch between non-differentiable and differentiable outputs.")
-        

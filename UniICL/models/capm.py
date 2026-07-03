@@ -29,7 +29,7 @@ Architecture (3-stage pipeline):
 
   Stage 3 — Per-layer injection (CapmGate)
     Gate:  mask = σ(MLP([LN(H_in); C]))
-    Apply: Y' = Y ⊙ mask  (identity-initialized, preserves pretrained backbone)
+    Apply: Y' = Y ⊙ mask  (near-identity initialization preserves pretrained backbone)
 
 Key novelty:
   1. Cross-demo interaction: first to model inter-demo relationships in ICL,
@@ -71,9 +71,7 @@ class CapmConfig:
     # Training
     dropout: float = 0.0
     detach_operator_from_facets: bool = False  # Optionally detach g from facets
-    # Routing scope:
-    # - False: query-only modulation (default, current behavior)
-    # - True: route + gate both demo and query tokens when demo bank exists
+    # Routing scope: when a demo bank exists, route and gate all episode tokens.
     apply_to_demo_tokens: bool = False
 
     # Ablation: gate-only mode
@@ -605,7 +603,7 @@ class CapmGate(nn.Module):
             mask = σ(bottleneck_MLP(X_gate))
             C_tiled is ignored entirely — no dead parameters.
 
-    IMPORTANT: Initialized to identity (mask ≈ 1) to preserve pretrained backbone behavior.
+    IMPORTANT: Initialized close to identity (mask ≈ 1) to preserve pretrained backbone behavior.
     """
 
     def __init__(self, config: CapmConfig):
@@ -629,7 +627,7 @@ class CapmGate(nn.Module):
         self.act = nn.GELU()
         self.fc2 = nn.Linear(config.d_capm, config.d_backbone)
 
-        # Critical: Initialize to identity (mask ≈ 1)
+        # Critical: initialize close to identity (mask ≈ 1)
         # Set fc2 weight to zero and bias to positive value
         # sigmoid(2) ≈ 0.88 - more room for modulation while still preserving backbone
         nn.init.zeros_(self.fc2.weight)
@@ -1000,4 +998,4 @@ if __name__ == "__main__":
     print(f"  Gate mask shape: {mask.shape}")
     print(f"  Gate mean: {mask.mean().item():.4f}")
 
-    print(f"\n✅ All tests passed!")
+    print(f"\n[OK] All tests passed!")

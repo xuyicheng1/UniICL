@@ -1,10 +1,8 @@
-"""Public release module documentation."""
 import os
 from PIL import Image
 
 
 def build_icl_input(demos, image_dir, target_image_path, target_question):
-    """Public release documentation."""
     input_list = []
 
 

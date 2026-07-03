@@ -461,9 +461,9 @@ def main():
             from utils.scoring import load_hpsv3_model
             hps_model = load_hpsv3_model(args.hps_checkpoint)
             if hps_model:
-                print("✅ HPSv3 model loaded successfully")
+                print("[OK] HPSv3 model loaded successfully")
             else:
-                print("⚠️ HPSv3 model not loaded, Instructional Generation scoring will be skipped")
+                print("[WARN] HPSv3 model not loaded, Instructional Generation scoring will be skipped")
 
 
     if args.task in ["visual_refinement", "all"]:
@@ -471,9 +471,9 @@ def main():
         from utils.scoring import load_qalign_model
         try:
             qalign_model = load_qalign_model()
-            print("✅ Q-Align model loaded successfully")
+            print("[OK] Q-Align model loaded successfully")
         except Exception as e:
-            print(f"⚠️ Q-Align model not loaded: {e}")
+            print(f"[WARN] Q-Align model not loaded: {e}")
 
     def run_task(task_name, data_path, image_dir):
         if task_name not in TASK_CONFIG:

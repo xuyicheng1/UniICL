@@ -11,7 +11,8 @@ class Image2ImagePipeline:
             self.pipeline = FluxImg2ImgPipeline.from_pretrained("pretrained_models/FLUX.1-dev",torch_dtype=torch.bfloat16).to(device)
             self.generation_path = 'generation/flux_dev',
         elif self.pipe_name == 'kolors':
-            self.pipeline = KolorsImg2ImgPipeline.from_pretrained("/preflab/shuiyunhao/tasks/HPSv3/pretrained_models/kolors",torch_dtype=torch.bfloat16).to(device)
+            kolors_model = os.environ.get("HPSV3_KOLORS_MODEL", "Kwai-Kolors/Kolors-diffusers")
+            self.pipeline = KolorsImg2ImgPipeline.from_pretrained(kolors_model,torch_dtype=torch.bfloat16).to(device)
             self.generation_path = 'generation/kolors',
 
         elif self.pipe_name == 'sd3':
@@ -54,9 +55,9 @@ class Image2ImagePipeline:
         print(image_list)
         return image_list
 
-# pipeline = StableDiffusion3Img2ImgPipeline.from_pretrained("/preflab/shuiyunhao/tasks/HPSv3/pretrained_models/stable-diffusion-3-medium-diffusers",torch_dtype=torch.bfloat16).to('cuda:0')
+# pipeline = StableDiffusion3Img2ImgPipeline.from_pretrained("stabilityai/stable-diffusion-3.5-medium",torch_dtype=torch.bfloat16).to('cuda:0')
 # pipeline = pipeline.to(torch.bfloat16)
-# image_load = load_image('/preflab/shuiyunhao/tasks/HPSv3/cohp_output/generation/flux_dev/0_origin_0.png')
+# image_load = load_image('/path/to/cohp_output/generation/flux_dev/0_origin_0.png')
 # images = pipeline(
 #             prompt = 'a girl',
 #             negative_prompt = '',

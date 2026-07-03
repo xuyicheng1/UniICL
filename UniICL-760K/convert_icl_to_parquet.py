@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
-"""Public release module documentation."""
-
 import json
 import os
 import random
@@ -20,7 +17,6 @@ DEFAULT_IMAGE_BASE_PATH = str(Path(__file__).resolve().parent)
 
 
 def load_image_bytes(image_path: str) -> bytes:
-    """Public release documentation."""
     if not image_path:
         return None
     try:
@@ -31,7 +27,6 @@ def load_image_bytes(image_path: str) -> bytes:
         return None
 
 def resolve_path(original_path: str, base_path: str) -> str:
-    """Public release documentation."""
     if not original_path:
         return ""
     if not base_path:
@@ -46,7 +41,6 @@ def resolve_path(original_path: str, base_path: str) -> str:
         return os.path.join(base_path, original_path)
 
 def weighted_choice(shots: List[int], weights: List[int]) -> int:
-    """Public release documentation."""
     total = sum(weights)
     r = random.randint(1, total)
     cumsum = 0
@@ -58,7 +52,6 @@ def weighted_choice(shots: List[int], weights: List[int]) -> int:
 
 
 def process_t2i_icl_sample(args) -> Dict:
-    """Public release documentation."""
     item, image_base_path, shots, weights, pre_sampled = args
 
     query_instruction = item.get('instruction') or item.get('text', '')
@@ -107,7 +100,6 @@ def process_t2i_icl_sample(args) -> Dict:
 
 
 def process_fci_icl_sample(args) -> Dict:
-    """Public release documentation."""
     item, image_base_path, shots, weights, pre_sampled = args
 
     query_instruction = item.get('instruction') or item.get('text', '')
@@ -156,7 +148,6 @@ def process_fci_icl_sample(args) -> Dict:
 
 
 def process_i2i_icl_sample(args) -> Dict:
-    """Public release documentation."""
     item, image_base_path, shots, weights, pre_sampled = args
 
     query_source_name = item.get('image_path') or item.get('image_name', '')
@@ -220,7 +211,6 @@ def process_i2i_icl_sample(args) -> Dict:
 
 
 def parse_visualcloze_g_task_name(task_name: str) -> Tuple[List[str], str]:
-    """Public release documentation."""
     parts = task_name.split('_')
     if len(parts) == 1:
         return [], parts[0]
@@ -228,7 +218,6 @@ def parse_visualcloze_g_task_name(task_name: str) -> Tuple[List[str], str]:
 
 
 def infer_visualcloze_g_fields(item: Dict) -> Tuple[List[str], str]:
-    """Public release documentation."""
     task_name = item.get('task_name', '')
     parsed_input_fields, parsed_output_field = parse_visualcloze_g_task_name(task_name) if task_name else ([], "")
 
@@ -275,7 +264,6 @@ def infer_visualcloze_g_fields(item: Dict) -> Tuple[List[str], str]:
 
 
 def extract_text_fields(sample: Dict, input_fields: List[str]) -> str:
-    """Public release documentation."""
     texts = []
     for field in input_fields:
         text_field = f"{field}_text"
@@ -288,7 +276,6 @@ def extract_text_fields(sample: Dict, input_fields: List[str]) -> str:
 
 
 def process_visualcloze_g_icl_sample(args) -> Dict:
-    """Public release documentation."""
     item, image_base_path, shots, weights, pre_sampled = args
 
     query = item.get('query', {})
@@ -400,7 +387,6 @@ def process_visualcloze_g_icl_sample(args) -> Dict:
 
 
 def parse_list_arg(arg_str: str) -> List[int]:
-    """Public release documentation."""
     return [int(x.strip()) for x in arg_str.split(',')]
 
 

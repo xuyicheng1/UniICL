@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import functools
+import json
 import os
+from dataclasses import asdict, is_dataclass
 
 import torch
 import torch.distributed as dist
@@ -88,6 +90,61 @@ def fsdp_wrapper(original_model, fsdp_config, ignored_modules=[]):
 
 class FSDPCheckpoint:
     @staticmethod
+    def _save_capm_config(model, save_path, logger):
+        module = getattr(model, "module", model)
+        config = getattr(module, "config", None)
+        capm_config = getattr(config, "capm_config", None)
+        if capm_config is None:
+            return
+
+        if is_dataclass(capm_config):
+            capm_dict = asdict(capm_config)
+        elif isinstance(capm_config, dict):
+            capm_dict = dict(capm_config)
+        else:
+            capm_dict = dict(vars(capm_config))
+
+        capm_config_path = os.path.join(save_path, "capm_config.json")
+        with open(capm_config_path, "w", encoding="utf-8") as f:
+            json.dump(capm_dict, f, indent=2, sort_keys=True)
+            f.write("\n")
+        logger.info(f"Saved CAPM config to {capm_config_path}.")
+
+    @staticmethod
+    def _capm_compatible_key(key):
+        if key.startswith("prism."):
+            return "capm." + key[len("prism."):]
+        return key
+
+    @staticmethod
+    def _remap_legacy_prism_keys(state_dict, logger, tag):
+        """
+        Older internal checkpoints stored CAPM weights under `prism.*`.
+        Public code uses `capm.*`, so normalize checkpoint keys before loading.
+        """
+        if not any(key.startswith("prism.") for key in state_dict.keys()):
+            return state_dict
+
+        remapped = {}
+        remapped_count = 0
+        skipped_count = 0
+        for key, value in state_dict.items():
+            load_key = FSDPCheckpoint._capm_compatible_key(key)
+            if load_key != key:
+                if load_key in state_dict:
+                    skipped_count += 1
+                    continue
+                remapped_count += 1
+            remapped[load_key] = value
+
+        if remapped_count > 0:
+            message = f"[Checkpoint remap] {tag}: remapped {remapped_count} legacy PRISM keys to CAPM keys."
+            if skipped_count > 0:
+                message += f" Skipped {skipped_count} keys because matching capm.* keys already exist."
+            logger.info(message)
+        return remapped
+
+    @staticmethod
     def _merge_missing_keys_from_base(state_dict, base_ckpt_path, logger, tag):
         """
         Fill missing keys in `state_dict` from `base_ckpt_path` (safetensors).
@@ -98,13 +155,19 @@ class FSDPCheckpoint:
 
         try:
             filled = 0
+            remapped = 0
             with safe_open(base_ckpt_path, framework="pt", device="cpu") as f:
                 for key in f.keys():
-                    if key not in state_dict:
-                        state_dict[key] = f.get_tensor(key)
+                    load_key = FSDPCheckpoint._capm_compatible_key(key)
+                    if load_key not in state_dict:
+                        state_dict[load_key] = f.get_tensor(key)
                         filled += 1
+                        if load_key != key:
+                            remapped += 1
             if filled > 0:
                 logger.info(f"[Checkpoint merge] {tag}: filled {filled} missing keys from {base_ckpt_path}.")
+            if remapped > 0:
+                logger.info(f"[Checkpoint merge] {tag}: remapped {remapped} legacy PRISM base keys to CAPM keys.")
         except Exception as e:
             logger.warning(f"[Checkpoint merge] {tag}: failed to merge missing keys from {base_ckpt_path}: {e}")
 
@@ -151,6 +214,7 @@ class FSDPCheckpoint:
                     model_state_dict, base_ckpt_path, logger, tag="save model"
                 )
                 save_file(model_state_dict, os.path.join(save_path, "model.safetensors"))
+                FSDPCheckpoint._save_capm_config(model, save_path, logger)
 
         with FSDP.state_dict_type(model, StateDictType.LOCAL_STATE_DICT):
             if fsdp_config.sharding_strategy == "FULL_SHARD":
@@ -193,6 +257,9 @@ class FSDPCheckpoint:
             else:
                 model_state_dict_path = os.path.join(resume_from, f"model.safetensors")
             model_state_dict = load_file(model_state_dict_path, device="cpu")
+            model_state_dict = FSDPCheckpoint._remap_legacy_prism_keys(
+                model_state_dict, logger, tag="load model"
+            )
             model_state_dict = FSDPCheckpoint._merge_missing_keys_from_base(
                 model_state_dict, base_ckpt_path, logger, tag="load model"
             )
@@ -211,6 +278,9 @@ class FSDPCheckpoint:
                     logger.info(f"replicaing ema model from {model_state_dict_path}.")
                     ema_state_dict_path = model_state_dict_path
                 ema_state_dict = load_file(ema_state_dict_path, device="cpu")
+                ema_state_dict = FSDPCheckpoint._remap_legacy_prism_keys(
+                    ema_state_dict, logger, tag="load ema"
+                )
                 ema_state_dict = FSDPCheckpoint._merge_missing_keys_from_base(
                     ema_state_dict, base_ckpt_path, logger, tag="load ema"
                 )

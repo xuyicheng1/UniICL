@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Public release module documentation."""
-
 import argparse
 import json
 import os
@@ -150,7 +148,6 @@ TASK_CONFIG = {
 
 
 def load_data(data_path):
-    """Public release documentation."""
     ext = os.path.splitext(data_path)[1]
     with open(data_path, 'r') as f:
         if ext == '.jsonl':
@@ -169,7 +166,6 @@ def load_data(data_path):
 
 
 def check_image_path(image_dir, relative_path, desc=""):
-    """Public release documentation."""
     if not relative_path:
         return False, f"Empty path: {desc}"
 
@@ -181,7 +177,6 @@ def check_image_path(image_dir, relative_path, desc=""):
 
 
 def verify_standard_task(task_name, config, benchmark_dir, check_all=False, max_samples=5):
-    """Public release documentation."""
     task_display_name = TASK_DISPLAY_NAMES.get(task_name, task_name.replace("_", " ").title())
     print(f"\n{'='*80}")
     print(f"Verifying task: {task_display_name}")
@@ -273,7 +268,6 @@ def verify_standard_task(task_name, config, benchmark_dir, check_all=False, max_
 
 
 def verify_visualcloze_g(task_name, config, benchmark_dir, check_all=False, max_samples=5):
-    """Public release documentation."""
     task_display_name = TASK_DISPLAY_NAMES.get(task_name, task_name.replace("_", " ").title())
     print(f"\n{'='*80}")
     print(f"Verifying task: {task_display_name} (special format)")
@@ -343,7 +337,6 @@ def verify_visualcloze_g(task_name, config, benchmark_dir, check_all=False, max_
 
 
 def verify_fcb_fci(task_name, config, benchmark_dir, check_all=False, max_samples=5):
-    """Public release documentation."""
     task_display_name = TASK_DISPLAY_NAMES.get(task_name, task_name.replace("_", " ").title())
     print(f"\n{'='*80}")
     print(f"Verifying task: {task_display_name} (special format)")
@@ -409,7 +402,6 @@ def verify_fcb_fci(task_name, config, benchmark_dir, check_all=False, max_sample
 
 
 def verify_planning(task_name, config, benchmark_dir, check_all=False, max_samples=5):
-    """Public release documentation."""
     task_display_name = TASK_DISPLAY_NAMES.get(task_name, task_name.replace("_", " ").title())
     print(f"\n{'='*80}")
     print(f"Verifying task: {task_display_name} (special format)")
@@ -464,7 +456,6 @@ def verify_planning(task_name, config, benchmark_dir, check_all=False, max_sampl
 
 
 def verify_chain_edit(task_name, config, benchmark_dir, check_all=False, max_samples=5):
-    """Public release documentation."""
     task_display_name = TASK_DISPLAY_NAMES.get(task_name, task_name.replace("_", " ").title())
     print(f"\n{'='*80}")
     print(f"Verifying task: {task_display_name} (special format)")
@@ -587,7 +578,7 @@ def main():
     for task_name, stats in all_stats.items():
         total = stats.get("total_images", 0)
         missing = stats.get("missing_images", 0)
-        status = "✅" if missing == 0 and total > 0 else "❌"
+        status = "[OK]" if missing == 0 and total > 0 else "[MISSING]"
         task_display_name = TASK_DISPLAY_NAMES.get(task_name, task_name.replace("_", " ").title())
         print(f"  {status} {task_display_name:24s}: {total:4d} images, {missing:4d} missing")
 

@@ -415,9 +415,9 @@ def main():
         from utils.scoring import load_hpsv3_model
         hps_model = load_hpsv3_model(args.hps_checkpoint)
         if hps_model:
-            print("✅ HPSv3 model loaded successfully")
+            print("[OK] HPSv3 model loaded successfully")
         else:
-            print("⚠️ HPSv3 model not loaded, Instructional Generation scoring will be skipped")
+            print("[WARN] HPSv3 model not loaded, Instructional Generation scoring will be skipped")
 
     qalign_model = None
     if args.task in ["visual_refinement", "all"]:
@@ -425,9 +425,9 @@ def main():
         from utils.scoring import load_qalign_model
         try:
             qalign_model = load_qalign_model(DEFAULT_QALIGN_MODEL)
-            print("✅ Q-Align model loaded successfully")
+            print("[OK] Q-Align model loaded successfully")
         except Exception as e:
-            print(f"⚠️ Q-Align model not loaded: {e}. Perfection scoring will be skipped")
+            print(f"[WARN] Q-Align model not loaded: {e}. Perfection scoring will be skipped")
             qalign_model = None
 
 
@@ -462,7 +462,7 @@ def main():
         else:
             raise ValueError(f"Unknown task: {args.task}")
 
-    print(f"\n✅ Evaluation completed! Results saved to {output_dir}")
+    print(f"\n[OK] Evaluation completed! Results saved to {output_dir}")
 
 
 if __name__ == "__main__":

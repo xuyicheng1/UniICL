@@ -33,22 +33,27 @@ The release contains `14` training tasks:
 
 These tasks span the full capability spectrum targeted by UniICL:
 
-| Level | Task | Directory | Released samples |
-| --- | --- | --- | ---: |
-| Perception | Visual Grounding | `Visual-Grounding/` | 66,347 |
-| Perception | Attribute Recognition | `Attribute-Recognition/` | 64,338 |
-| Imitation | Style-Aware Caption | `Style-Aware-Caption/` | 67,225 |
-| Imitation | Scene Reasoning | `Scene-Reasoning/` | 66,074 |
-| Imitation | Instructional Generation | `Instructional-Generation/` | 60,990 |
-| Perception | Image Manipulation | `Image-Manipulation/` | 39,201 |
-| Conception | Fast Concept Mapping | `Fast-Concept-Mapping/` | 50,000 |
-| Conception | Fast Concept Generation | `Fast-Concept-Generation/` | 50,000 |
-| Deduction | World-Aware Planning | `World-Aware-Planning/` | 63,964 |
-| Analogy | Analogical Inference | `Analogical-Inference/` | 51,028 |
-| Analogy | Analogical Editing | `Analogical-Editing/` | 18,710 |
-| Discernment | Aesthetic Assessment | `Aesthetic-Assessment/` | 80,481 |
-| Discernment | Forgery Detection | `Forgery-Detection/` | 40,661 |
-| Discernment | Visual Refinement | `Visual-Refinement/` | 27,996 |
+| Level | Task | Directory | Image Source | Assembly | Released samples |
+| --- | --- | --- | --- | --- | ---: |
+| Perception | Visual Grounding | `Visual-Grounding/` | [LAION-HR][laion] | Feature-Based | 66,347 |
+| Perception | Attribute Recognition | `Attribute-Recognition/` | [LAION-HR][laion] | Feature-Based | 64,338 |
+| Imitation | Style-Aware Caption | `Style-Aware-Caption/` | [LAION-HR][laion] | Feature-Based | 67,225 |
+| Imitation | Scene Reasoning | `Scene-Reasoning/` | [LAION-HR][laion] | Feature-Based | 66,074 |
+| Imitation | Instructional Generation | `Instructional-Generation/` | Synthesis | Feature-Based | 60,990 |
+| Perception | Image Manipulation | `Image-Manipulation/` | Synthesis | Feature-Based | 39,201 |
+| Conception | Fast Concept Mapping | `Fast-Concept-Mapping/` | Synthesis | Intent-Based | 50,000 |
+| Conception | Fast Concept Generation | `Fast-Concept-Generation/` | Synthesis | Intent-Based | 50,000 |
+| Deduction | World-Aware Planning | `World-Aware-Planning/` | [World-Aware Planning][wap] | Intent-Based | 63,964 |
+| Analogy | Analogical Inference | `Analogical-Inference/` | [LAION-HR][laion] | Intent-Based | 51,028 |
+| Analogy | Analogical Editing | `Analogical-Editing/` | Synthesis | Intent-Based | 18,710 |
+| Discernment | Aesthetic Assessment | `Aesthetic-Assessment/` | [AVA][ava] | Feature-Based | 80,481 |
+| Discernment | Forgery Detection | `Forgery-Detection/` | [AIGI-Holmes][aigi] | Feature-Based | 40,661 |
+| Discernment | Visual Refinement | `Visual-Refinement/` | Synthesis | Feature-Based | 27,996 |
+
+[laion]: https://laion.ai/blog/laion-5b/
+[ava]: https://arxiv.org/abs/1412.4940
+[aigi]: https://arxiv.org/abs/2507.02664
+[wap]: https://huggingface.co/datasets/sii-research/World-Aware-Planning
 
 Release totals:
 

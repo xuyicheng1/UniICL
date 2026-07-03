@@ -1,9 +1,7 @@
-"""Public release module documentation."""
 import re
 
 
 def parse_bbox(text):
-    """Public release documentation."""
     if isinstance(text, list):
         return text
 
@@ -23,7 +21,6 @@ def parse_bbox(text):
 
 
 def normalize_bbox(bbox, image_width, image_height):
-    """Public release documentation."""
     if bbox is None:
         return None
 
@@ -46,7 +43,6 @@ def normalize_bbox(bbox, image_width, image_height):
 
 
 def compute_iou(box1, box2):
-    """Public release documentation."""
 
     x1 = max(box1[0], box2[0])
     y1 = max(box1[1], box2[1])

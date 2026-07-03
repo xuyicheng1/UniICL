@@ -3,121 +3,396 @@
 </div>
 
 <p align="center">
-  <strong>Yicheng Xu<sup>1</sup></strong> &middot;
-  <strong>Jiangning Zhang<sup>1,* ,&dagger;</sup></strong> &middot;
-  <strong>Zhucun Xue<sup>1</sup></strong> &middot;
-  <strong>Teng Hu<sup>2</sup></strong> &middot;
-  <strong>Ran Yi<sup>2</sup></strong> &middot;
-  <strong>Xiaobin Hu<sup>3</sup></strong> &middot;
-  <strong>Yong Liu<sup>1,&dagger;</sup></strong> &middot;
-  <strong>Dacheng Tao<sup>4</sup></strong>
+  <strong><a href="https://github.com/xuyicheng-zju">Yicheng Xu</a><sup>1</sup></strong> &middot;
+  <strong><a href="https://github.com/zhangzjn">Jiangning Zhang</a><sup>1,*,&dagger;</sup></strong> &middot;
+  <strong><a href="https://github.com/xzc-zju">Zhucun Xue</a><sup>1</sup></strong> &middot;
+  <strong><a href="https://github.com/sjtuplayer">Teng Hu</a><sup>2</sup></strong> &middot;
+  <strong><a href="https://scholar.google.com/citations?hl=en&user=y68DLo4AAAAJ">Ran Yi</a><sup>2</sup></strong> &middot;
+  <strong><a href="https://scholar.google.com/citations?view_op=search_authors&mauthors=Xiaobin%20Hu%20National%20University%20of%20Singapore">Xiaobin Hu</a><sup>3</sup></strong> &middot;
+  <strong><a href="https://scholar.google.com/citations?hl=en&user=qYcgBbEAAAAJ">Yong Liu</a><sup>1,&dagger;</sup></strong> &middot;
+  <strong><a href="https://scholar.google.com/citations?hl=en&user=RwlJNLcAAAAJ">Dacheng Tao</a><sup>4</sup></strong>
 </p>
 
 <p align="center">
   <strong><sup>1</sup>Zhejiang University</strong> &nbsp;&nbsp;
-  <strong><sup>2</sup>Shanghai Jiaotong University</strong> &nbsp;&nbsp;
+  <strong><sup>2</sup>Shanghai Jiao Tong University</strong> &nbsp;&nbsp;
   <strong><sup>3</sup>National University of Singapore</strong> &nbsp;&nbsp;
   <strong><sup>4</sup>Nanyang Technological University</strong>
 </p>
 
 <p align="center">
-  <sup>*</sup>Equal contributions &nbsp;&nbsp;
+  <sup>*</sup>Equal contribution &nbsp;&nbsp;
   <sup>&dagger;</sup>Corresponding authors
 </p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2603.24690">
-    <img src="https://img.shields.io/badge/arXiv-2603.24690-b31b1b?style=flat" alt="arXiv">
-  </a>
-  <a href="https://huggingface.co/datasets/xuyicheng-zju/UniICL-760K">
-    <img src="https://img.shields.io/badge/Hugging%20Face-Dataset-f9d849?style=flat" alt="Dataset">
+    <img src="https://img.shields.io/badge/arXiv-2603.24690-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv">
   </a>
   <a href="https://huggingface.co/xuyicheng-zju/UniICL">
-    <img src="https://img.shields.io/badge/Hugging%20Face-Model-f9d849?style=flat" alt="Model">
+    <img src="https://img.shields.io/badge/Model-UniICL-ffcc4d?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model">
   </a>
-  <a href="UniICL/README.md">
-    <img src="https://img.shields.io/badge/Code-Available-brightgreen?style=flat" alt="Code available">
+  <a href="https://huggingface.co/datasets/xuyicheng-zju/UniICL-760K">
+    <img src="https://img.shields.io/badge/Dataset-UniICL--760K-ffcc4d?style=for-the-badge&logo=huggingface&logoColor=black" alt="Dataset">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-Apache--2.0-2f80ed?style=for-the-badge" alt="License">
   </a>
 </p>
+
+<table align="center">
+  <tr>
+    <td align="center" bgcolor="#f6f8fa"><a href="#overview"><b>Overview</b></a></td>
+    <td align="center" bgcolor="#f6f8fa"><a href="#installation"><b>Install</b></a></td>
+    <td align="center" bgcolor="#f6f8fa"><a href="#download-models-and-data"><b>Download</b></a></td>
+    <td align="center" bgcolor="#f6f8fa"><a href="#training"><b>Train</b></a></td>
+    <td align="center" bgcolor="#f6f8fa"><a href="#uniicl-bench-evaluation"><b>Evaluate</b></a></td>
+    <td align="center" bgcolor="#f6f8fa"><a href="#results"><b>Results</b></a></td>
+    <td align="center" bgcolor="#f6f8fa"><a href="#acknowledgement"><b>Acknowledgement</b></a></td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="assets/teaser.png" width="1000px" alt="UniICL teaser">
 </p>
 
-<p align="center">
-  <em>Previous fragmented paradigms isolate modalities and tasks, often suffering from non-monotonic shot scaling. UniICL mitigates this issue through a capability-oriented taxonomy, UniICL-760K, UniICL-Bench, and CAPM.</em>
-</p>
+UniICL is a unified multimodal in-context learning framework for both visual
+understanding and generation. The release includes the UniICL model code,
+UniICL-760K data utilities, UniICL-Bench evaluation scripts, and links to the
+public model and dataset assets.
 
-## Release Status
+<a id="highlights"></a>
 
-- UniICL model weights: [Hugging Face](https://huggingface.co/xuyicheng-zju/UniICL).
-- `UniICL-760K`: [Hugging Face](https://huggingface.co/datasets/xuyicheng-zju/UniICL-760K) and [`UniICL-760K/`](UniICL-760K/).
-- `UniICL-Bench`: [`UniICL-Bench/`](UniICL-Bench/).
-- Training and inference code: [`UniICL/`](UniICL/).
+## 💡 Highlights
 
-Large training annotations and image assets are intended to be released through
-the Hugging Face dataset repository rather than committed to the GitHub source
-tree. A source checkout should contain the code, READMEs, benchmark annotation
-files, and dataset conversion/packaging scripts; download the full
-`UniICL-760K` assets from Hugging Face before training or full benchmark runs.
+<table>
+  <tr>
+    <td width="25%">
+      <img src="https://img.shields.io/badge/Taxonomy-6%20capabilities-1f6feb?style=flat-square" alt="Taxonomy"><br>
+      Capability-oriented organization of multimodal ICL into perception, imitation, conception, deduction, analogy, and discernment.
+    </td>
+    <td width="25%">
+      <img src="https://img.shields.io/badge/Data-760K%20episodes-2da44e?style=flat-square" alt="Dataset"><br>
+      A large-scale training suite with curated demonstration contexts for both understanding and generation tasks.
+    </td>
+    <td width="25%">
+      <img src="https://img.shields.io/badge/Benchmark-15%20subtasks-f97316?style=flat-square" alt="Benchmark"><br>
+      UniICL-Bench evaluates clean shot scaling and stability under context replacement, reordering, and noisy demonstrations.
+    </td>
+    <td width="25%">
+      <img src="https://img.shields.io/badge/CAPM-Context%20adaptive-7c3aed?style=flat-square" alt="CAPM"><br>
+      Context-Adaptive Prototype Modulator extracts demonstration prototypes and injects task-aware modulation into the backbone.
+    </td>
+  </tr>
+</table>
 
-## Highlights
+<a id="release-components"></a>
 
-- **Capability-Oriented Taxonomy.** Diagnosing ICL failure modes requires a capability-oriented perspective. We introduce a six-level taxonomy that systematically structures ICL tasks by the functional role of demonstrations: perception, imitation, conception, deduction, analogy, and discernment.
-- **Unified Multimodal ICL Data and Benchmark.** Guided by this taxonomy, we construct `UniICL-760K`, the first large-scale dataset specifically targeting unified multimodal ICL, comprising 766,868 curated episodes across 15 subtasks. From this collection, we derive `UniICL-Bench`, serving as the first cognitively structured testbed to systematically evaluate multi-dimensional ICL capabilities and stability in up to 8-shot settings.
-- **Context-Adaptive Prototype Modulator.** Standard self-attention mechanisms remain susceptible to cross-modal noise in dense contexts. CAPM explicitly models the input-output relationship within demonstrations, converts raw examples into disentangled dynamic representations, and injects them into the backbone through context-adaptive routing.
-- **Strong Unified Results.** Evaluations on `UniICL-Bench` show that UniICL achieves state-of-the-art performance across unified baselines, and cross-benchmark validation further demonstrates strong generalization beyond the internal benchmark.
-- **Release Status.** Public datasets, model weights, and training/inference code are available in this release.
+## 📦 Release
 
-## Data Pipeline
+| Component | Contents |
+| --- | --- |
+| `UniICL/` | Model implementation, CAPM module, training code, and minimal inference entrypoint. |
+| `UniICL-760K/` | Dataset documentation, conversion scripts, and Hugging Face packaging utilities. |
+| `UniICL-Bench/` | Benchmark annotations, task evaluators, scorer wrappers, and the shared evaluation entrypoint. |
 
-<p align="center">
-  <img src="assets/pipeline.png" width="1000px" alt="UniICL data curation pipeline">
-</p>
+Large annotations, image assets, and model weights are hosted on Hugging Face.
 
-<p align="center"><em>UniICL-760K curation pipeline: dense annotation, generative synthesis, quality filtering, and task-aligned demonstration retrieval.</em></p>
+<a id="overview"></a>
 
-## Dataset Statistics
+## 🧭 Overview
+
+### 🏗️ Data Pipeline and Demonstration Assembly
+
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="assets/pipeline.svg" width="1000px" alt="UniICL data curation pipeline">
+      <br><em>UniICL-760K is built through dense annotation, generative synthesis, quality filtering, and task-aligned demonstration assembly.</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/feature_assembly.png" alt="Feature-Based demonstration assembly">
+      <br><em>Feature-Based assembly retrieves relevant and diverse demonstrations in multimodal embedding space.</em>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/intent_assembly.png" alt="Intent-Based demonstration assembly">
+      <br><em>Intent-Based assembly matches structured task constraints against fine-grained annotations.</em>
+    </td>
+  </tr>
+</table>
+
+### 📊 Dataset Statistics
 
 <p align="center">
   <img src="assets/dataset_statistics.png" width="1000px" alt="UniICL-760K statistics">
 </p>
 
-<p align="center"><em>Statistical distributions of UniICL-760K from various perspectives.</em></p>
+<p align="center"><em>UniICL-760K covers 15 subtasks organized by a capability-oriented taxonomy.</em></p>
 
-## CAPM
+### 🗂️ Dataset and Benchmark Composition
+
+Assembly uses `Feat.` for Feature-Based retrieval and `Intent` for Intent-Based matching. `Chain-of-Editing` is benchmark-only and excluded from training.
+
+| Level | Sub-task | Image Source | Mod. | Assembly | Train Pool | Bench Episodes |
+| --- | --- | --- | --- | --- | ---: | ---: |
+| 1. Perception | Visual Grounding | [LAION-HR][laion] | Und. | Feat. | 66,347 | 100 |
+| 1. Perception | Attribute Recognition | [LAION-HR][laion] | Und. | Feat. | 64,338 | 100 |
+| 1. Perception | Image Manipulation | Synthesis | Gen. | Feat. | 59,415 | 50 |
+| 2. Imitation | Style-Aware Caption | [LAION-HR][laion] | Und. | Feat. | 67,225 | 100 |
+| 2. Imitation | Scene Reasoning | [LAION-HR][laion] | Und. | Feat. | 66,074 | 100 |
+| 2. Imitation | Instructional Generation | Synthesis | Gen. | Feat. | 60,990 | 50 |
+| 3. Conception | Fast Concept Mapping | Synthesis | Und. | Intent | 50,000 | 100 |
+| 3. Conception | Fast Concept Generation | Synthesis | Gen. | Intent | 50,000 | 100 |
+| 4. Deduction | World-Aware Planning | [World-Aware Planning][wap] | Und. | Intent | 29,824 | 100 |
+| 4. Deduction | Chain-of-Editing | Synthesis | Gen. | Intent | -- | 50 |
+| 5. Analogy | Analogical Inference | [LAION-HR][laion] | Und. | Intent | 51,028 | 100 |
+| 5. Analogy | Analogical Editing | Synthesis | Gen. | Intent | 18,710 | 50 |
+| 6. Discernment | Aesthetic Assessment | [AVA][ava] | Und. | Feat. | 80,481 | 100 |
+| 6. Discernment | Forgery Detection | [AIGI-Holmes][aigi] | Und. | Feat. | 40,661 | 100 |
+| 6. Discernment | Visual Refinement | Synthesis | Gen. | Feat. | 27,996 | 50 |
+
+[laion]: https://laion.ai/blog/laion-5b/
+[ava]: https://arxiv.org/abs/1412.4940
+[aigi]: https://arxiv.org/abs/2507.02664
+[wap]: https://huggingface.co/datasets/sii-research/World-Aware-Planning
+
+### 🧠 CAPM Architecture
 
 <p align="center">
   <img src="assets/capm.png" width="1000px" alt="CAPM architecture">
 </p>
 
-<p align="center"><em>CAPM adapts existing Transformer-based models via a four-stage pipeline.</em></p>
+<p align="center"><em>CAPM adapts the backbone by extracting contextual prototypes from demonstrations and injecting context-aware modulation into selected layers.</em></p>
 
-## Main Results
+<a id="installation"></a>
+
+## ⚙️ Installation
+
+### 1. Install Requirements
+
+    git clone https://github.com/xuyicheng-zju/UniICL.git
+    cd UniICL
+
+    conda create -n uniicl python=3.10 -y
+    conda activate uniicl
+
+    # Install core dependencies.
+    python -m pip install -r requirements.txt
+
+    # Optional acceleration kernels.
+    python -m pip install -r requirements-accelerator.txt
+
+If the pinned PyTorch build does not match your CUDA driver, install a matching
+PyTorch wheel first and then install the remaining requirements.
+
+<a id="download-models-and-data"></a>
+
+## ⬇️ Download Models and Data
+
+Install the Hugging Face CLI if it is not already available:
+
+    python -m pip install -U huggingface_hub
+
+Download the released UniICL model weights:
+
+    # UniICL model checkpoint
+    huggingface-cli download xuyicheng-zju/UniICL --local-dir /path/to/UniICL-checkpoint
+
+Download UniICL-760K annotations and image archives:
+
+    # UniICL-760K annotations and image archives
+    huggingface-cli download xuyicheng-zju/UniICL-760K --repo-type dataset --local-dir /path/to/UniICL-760K
+
+After download, place or unpack the dataset so that the runtime layout is:
+
+```text
+UniICL-760K/
+  Aesthetic-Assessment/
+  Analogical-Editing/
+  ...
+  images/
+    AIGI-Holmes/
+    AVA/
+    World-Aware Planning/
+    LAION-HR/
+    T2I/
+    I2I/
+    degraded/
+    Concept/
+    Chain-of-Editing/
+```
+
+The dataset README contains the full file layout and release counts:
+[`UniICL-760K/README.md`](UniICL-760K/README.md).
+
+<a id="configure-local-paths"></a>
+
+## 🛠️ Configure Local Paths
+
+Edit [`local_paths.py`](local_paths.py) before training or evaluation:
+
+```python
+UNIICL_BASE_MODEL = "/path/to/base-or-released-uniicl"
+UNIICL_FINETUNED_MODEL = "/path/to/finetuned-uniicl"
+UNIICL_TARGET_CHECKPOINT = "/path/to/evaluation-checkpoint"
+
+HPSV3_CHECKPOINT = "/path/to/HPSv3.safetensors"
+QALIGN_MODEL = "/path/to/qalign-or-hf-id"
+JUDGE_MODEL = "your-judge-model-name"
+JUDGE_API_BASE = "http://127.0.0.1:8000/v1"
+```
+
+`UNIICL_760K_ROOT`, `UNIICL_BENCH_ROOT`, and `UNIICL_ROOT` are inferred from the
+repository layout by default. Keep them unchanged unless you move directories.
+
+<a id="prepare-uniicl-760k-for-training"></a>
+
+## 🧰 Prepare UniICL-760K for Training
+
+Convert the downloaded annotations into the JSONL and Parquet artifacts consumed
+by the training dataloaders:
+
+    # convert all released training tasks
+    cd UniICL-760K
+    bash convert_unified.sh
+
+Convert a subset of tasks during debugging:
+
+    # convert selected tasks during debugging
+    bash convert_unified.sh --tasks visual_grounding,scene_reasoning,instructional_generation
+
+The conversion writes deterministic artifacts next to the released annotations:
+
+- understanding tasks: `*_uniicl.jsonl`
+- generation tasks: `parquet_*` directories
+
+<a id="training"></a>
+
+## 🚀 Training
+
+The training scripts read model and dataset locations from `local_paths.py`.
+The default configuration is [`UniICL/data/configs/unified_icl.yaml`](UniICL/data/configs/unified_icl.yaml).
+
+Train the unified ICL model without CAPM:
+
+    # standard UniICL training
+    cd UniICL
+    NPROC_PER_NODE=8 TOTAL_STEPS=20000 bash scripts/train_uniicl.sh
+
+Train with CAPM enabled:
+
+    # CAPM-enabled training
+    cd UniICL
+    NPROC_PER_NODE=8 TOTAL_STEPS=10000 bash scripts/train_uniicl_capm.sh
+
+Useful environment overrides:
+
+    UNICL_DATASET_CONFIG=/path/to/config.yaml
+    UNICL_RESULTS_DIR=/path/to/run_outputs
+    UNICL_CHECKPOINT_DIR=/path/to/run_outputs/checkpoints
+    UNICL_RESUME_FROM=/path/to/checkpoint
+    WANDB_OFFLINE=True
+
+After training, copy tokenizer, config, and autoencoder assets from the base
+model into the evaluation checkpoint directory:
+
+    cd UniICL
+    bash scripts/prepare_uniicl_checkpoint.sh
+
+`prepare_uniicl_checkpoint.sh` uses `UNIICL_BASE_MODEL` and
+`UNIICL_TARGET_CHECKPOINT` from `local_paths.py`.
+
+<a id="inference"></a>
+
+## 🔍 Inference
+
+Understanding example:
+
+    python UniICL/scripts/run_uniicl_inference.py \
+      --model-path /path/to/finetuned-uniicl \
+      --image /path/to/example.jpg \
+      --prompt "Answer the question about this image." \
+      --understanding-output
+
+Generation example:
+
+    python UniICL/scripts/run_uniicl_inference.py \
+      --model-path /path/to/finetuned-uniicl \
+      --prompt "Generate an image of a lighthouse at dusk." \
+      --output-image generated.png
+
+Use `--no-capm` to disable CAPM at inference time for ablations.
+
+<a id="uniicl-bench-evaluation"></a>
+
+## 🧪 UniICL-Bench Evaluation
+
+UniICL-Bench contains 1,250 benchmark episodes across 15 subtasks. The shared
+entrypoint is [`UniICL-Bench/run_eval.py`](UniICL-Bench/run_eval.py).
+
+Run one task at a fixed shot count:
+
+    cd UniICL-Bench
+    python run_eval.py --model uniicl --task visual_grounding --k-shot 2
+
+Run the full shot sweep for one task:
+
+    cd UniICL-Bench
+    python run_eval.py --model uniicl --task visual_grounding --ablation
+
+Run the benchmark task queues in parallel:
+
+    cd UniICL-Bench
+    python run_eval.py --model uniicl --parallel --ablation
+
+The parallel mode uses the GPU task map in `run_eval.py`. For smaller machines,
+run selected tasks with `--task` instead.
+
+Generation and open-ended evaluation require external scorers or judge services:
+
+- `JUDGE_MODEL` and `JUDGE_API_BASE`: OpenAI-compatible judge endpoint.
+- `HPSV3_CHECKPOINT`: HPSv3 checkpoint for instruction-following generation.
+- `QALIGN_MODEL`: Q-Align model path or id for visual refinement scoring.
+
+Supported public task keys are listed in
+[`UniICL-Bench/README.md`](UniICL-Bench/README.md).
+
+<a id="results"></a>
+
+## 📈 Results
 
 <p align="center">
-  <img src="assets/main_results.png" width="1000px" alt="Aggregated main results">
+  <img src="assets/main_results.png" width="1000px" alt="UniICL main benchmark results">
 </p>
 
-<p align="center"><em>Aggregated main results across the six capability categories. Pk. denotes peak over 0/1/2/4/8-shot, and Eff. denotes ICL efficiency.</em></p>
-
-### ICL Curves
-
-<p align="center">
-  <img src="assets/icl_curves.png" width="1000px" alt="k-shot performance curves">
-</p>
-
-<p align="center"><em>k-shot performance curves for a subset of tasks.</em></p>
-
-## Qualitative Visualization
+<p align="center"><em>Main UniICL-Bench results across capability categories. Z.s., Pk., and Eff. denote zero-shot, peak shot performance, and ICL efficiency.</em></p>
 
 <p align="center">
   <img src="assets/qualitative_results.png" width="1000px" alt="Qualitative generation comparisons">
 </p>
 
-<p align="center"><em>Qualitative comparison of generative ICL tasks: Fast Concept Generation, Visual Refinement, Analogical Editing, Instructional Generation, and Image Manipulation.</em></p>
+<p align="center"><em>Qualitative comparison on generative in-context learning tasks.</em></p>
 
-## Citation
+<a id="license"></a>
+
+## 📄 License
+
+This project is released under the Apache-2.0 license.
+
+<a id="acknowledgement"></a>
+
+## 🤗 Acknowledgement
+
+  * [BAGEL](https://bagel-ai.org/): unified multimodal backbone of UniICL and codebase.
+  * [LAION](https://laion.ai/blog/laion-5b/), [AVA](https://arxiv.org/abs/1412.4940), [AIGI-Holmes](https://arxiv.org/abs/2507.02664), and [World-Aware Planning](https://huggingface.co/datasets/sii-research/World-Aware-Planning): data sources used to construct UniICL-760K.
+  * [FLUX.1](https://huggingface.co/black-forest-labs/FLUX.1-dev), [FLUX.2](https://huggingface.co/black-forest-labs/FLUX.2-dev), [FLUX.1 Kontext](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev), [Stable Diffusion](https://stability.ai/stable-image), [Qwen-Image](https://github.com/QwenLM/Qwen-Image), [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit), [Z-Image](https://github.com/Tongyi-MAI/Z-Image), and related variants: image generation and editing expert models used for synthetic data construction.
+  * [RAM++](https://recognize-anything.github.io/), [Rex-Omni](https://arxiv.org/abs/2510.12798), [SAM 2](https://ai.meta.com/sam2/), [Qwen3-VL](https://github.com/QwenLM/Qwen-VL), [GLM-4.5V](https://arxiv.org/abs/2507.01006), [DINOv3](https://ai.meta.com/dinov3/), [HPSv3](https://github.com/MizzenAI/HPSv3), and [Q-Align](https://github.com/Q-Future/Q-Align): models used for dataset construction and benchmark evaluation.
+
+<a id="citation"></a>
+
+## 📚 Citation
 
 If you find UniICL useful for your research, please cite:
 

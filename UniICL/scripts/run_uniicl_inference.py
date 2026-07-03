@@ -12,8 +12,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "UniICL-Bench"))
 sys.path.insert(0, str(PROJECT_ROOT / "UniICL"))
 
-from eval_uniicl import SafeInterleaveInferencer, load_uniicl_model
-
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Minimal UniICL inference entrypoint.")
@@ -37,6 +35,8 @@ def main() -> None:
 
     if args.prompt is None and args.image is None:
         raise ValueError("Please provide at least one of --prompt or --image.")
+
+    from eval_uniicl import SafeInterleaveInferencer, load_uniicl_model
 
     model, vae_model, tokenizer, vae_transform, vit_transform, new_token_ids = load_uniicl_model(
         args.model_path,

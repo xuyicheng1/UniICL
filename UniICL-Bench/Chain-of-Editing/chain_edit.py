@@ -1,5 +1,3 @@
-"""Public release module documentation."""
-
 import os
 import json
 import argparse
@@ -61,7 +59,6 @@ class ChainOfEditingPipeline:
         self.pipe = None
     
     def load_model(self):
-        """Public release documentation."""
         if self.pipe is not None:
             return
         
@@ -75,7 +72,6 @@ class ChainOfEditingPipeline:
         print("FLUX.2-dev loaded successfully!")
     
     def unload_model(self):
-        """Public release documentation."""
         if self.pipe is not None:
             del self.pipe
             self.pipe = None
@@ -91,7 +87,6 @@ class ChainOfEditingPipeline:
         guidance_scale: float = 3.5,
         seed: Optional[int] = None
     ) -> Image.Image:
-        """Public release documentation."""
         self.load_model()
         
         generator = None
@@ -117,7 +112,6 @@ class ChainOfEditingPipeline:
         guidance_scale: float = 3.5,
         seed: Optional[int] = None
     ) -> Image.Image:
-        """Public release documentation."""
         self.load_model()
         
         generator = None
@@ -146,7 +140,6 @@ class ChainOfEditingPipeline:
         skip_generation: bool = False,
         skip_existing: bool = False
     ) -> Dict:
-        """Public release documentation."""
         sample_id = sample["id"]
         original_prompt = sample["original_t2i_prompt"]
         edit_history = sample.get("edit_history", [])
@@ -233,7 +226,6 @@ class ChainOfEditingPipeline:
 
 
 def load_data(data_path: str) -> List[Dict]:
-    """Public release documentation."""
     with open(data_path, 'r', encoding='utf-8') as f:
         data = json.load(f)
     return data

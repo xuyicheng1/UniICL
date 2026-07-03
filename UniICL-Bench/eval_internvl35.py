@@ -183,11 +183,11 @@ def main():
 
     def run_task(task_name: str, data_path: str, image_dir: str):
         if task_name not in TASK_CONFIG:
-            print(f"⚠️  Skipping {task_name}: unsupported")
+            print(f"[WARN]  Skipping {task_name}: unsupported")
             return
         eval_func = TASK_CONFIG[task_name]
         if not os.path.exists(data_path):
-            print(f"⚠️  Skipping {task_name}: data file not found at {data_path}")
+            print(f"[WARN]  Skipping {task_name}: data file not found at {data_path}")
             return
         output_path = os.path.join(output_dir, f"{task_name}_results.json")
 
@@ -201,7 +201,7 @@ def main():
         data_path = args.data_path or os.path.join(args.benchmark_dir, TASK_DATA_MAP.get(args.task, ""))
         run_task(args.task, data_path, args.image_dir)
 
-    print(f"\n✅ Evaluation completed! Results saved to {output_dir}")
+    print(f"\n[OK] Evaluation completed! Results saved to {output_dir}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,3 @@
-
-"""Public release module documentation."""
-
 import argparse
 import os
 import sys
@@ -65,17 +62,14 @@ GPU_TASKS = {
 # ================================================================================
 
 def get_task_image_dir(task: str) -> str:
-    """Public release documentation."""
     return resolve_task_image_dir(task, BENCHMARK_ROOT)
 
 
 def get_task_data_path(task: str, benchmark_dir: str = ".") -> str:
-    """Public release documentation."""
     return resolve_task_data_path(task, benchmark_dir)
 
 
 def get_task_kshot_range(task: str) -> List[int]:
-    """Public release documentation."""
 
     if task in ["world_aware_planning", "chain_of_editing"]:
         return [0]
@@ -85,7 +79,6 @@ def get_task_kshot_range(task: str) -> List[int]:
 
 
 def get_model_supported_tasks(model: str) -> List[str]:
-    """Public release documentation."""
     config = {
         "uniicl": [
             "visual_grounding", "attribute_recognition", "scene_reasoning", "style_aware_caption",
@@ -139,7 +132,6 @@ def get_model_supported_tasks(model: str) -> List[str]:
 
 
 def is_task_supported(model: str, task: str) -> bool:
-    """Public release documentation."""
     return task in get_model_supported_tasks(model)
 
 
@@ -212,7 +204,6 @@ def build_eval_command(
     capm_ablation_mode: str = "none",
     capm_fixed_tau: float = None,
 ) -> List[str]:
-    """Public release documentation."""
 
     if model not in MODEL_CONFIG:
         raise ValueError(f"Unknown model: {model}")
@@ -325,7 +316,6 @@ def run_single_evaluation(
     capm_ablation_mode: str = "none",
     capm_fixed_tau: float = None,
 ) -> int:
-    """Public release documentation."""
 
 
     if not is_task_supported(model, task):
@@ -409,7 +399,6 @@ def run_ablation(
     capm_ablation_mode: str = "none",
     capm_fixed_tau: float = None,
 ) -> int:
-    """Public release documentation."""
 
     k_shot_range = get_task_kshot_range(task)
 
@@ -463,7 +452,6 @@ def run_parallel(
     capm_ablation_mode: str = "none",
     capm_fixed_tau: float = None,
 ) -> int:
-    """Public release documentation."""
 
     print("=" * 80)
     print("=== Multi-GPU Parallel Execution ===")

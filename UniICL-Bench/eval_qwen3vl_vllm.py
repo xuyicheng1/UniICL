@@ -96,7 +96,6 @@ class Qwen3VLInferencer:
 
 
 def parse_bbox(text):
-    """Public release documentation."""
     pattern = r'\[?\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\]?'
     match = re.search(pattern, text)
     if match:
@@ -109,7 +108,6 @@ def parse_bbox(text):
 
 
 def convert_bbox_to_qwen3_normalized(bbox_str):
-    """Public release documentation."""
     bbox = parse_bbox(bbox_str)
     if bbox is None:
         return bbox_str
@@ -124,7 +122,6 @@ def convert_bbox_to_qwen3_normalized(bbox_str):
 
 
 def build_icl_input_qwen3_coords(demos, image_dir, target_image_path, target_question):
-    """Public release documentation."""
     input_list = []
 
     for demo in demos:
@@ -152,7 +149,6 @@ def build_icl_input_qwen3_coords(demos, image_dir, target_image_path, target_que
 
 
 def compute_iou(box1, box2):
-    """Public release documentation."""
     x1 = max(box1[0], box2[0])
     y1 = max(box1[1], box2[1])
     x2 = min(box1[2], box2[2])
@@ -169,7 +165,6 @@ def compute_iou(box1, box2):
 
 
 def eval_grounding_qwen3vl(inferencer, data_path, image_dir, output_path, num_demos=3):
-    """Public release documentation."""
     print(f"\n=== Evaluating Visual Grounding for Qwen3-VL ({num_demos}-shot) ===")
 
     with open(data_path, 'r') as f:
@@ -341,11 +336,11 @@ def main():
 
     def run_task(task_name: str, data_path: str, image_dir: str):
         if task_name not in TASK_CONFIG:
-            print(f"⚠️  Skipping {task_name}: unsupported")
+            print(f"[WARN]  Skipping {task_name}: unsupported")
             return
         eval_func = TASK_CONFIG[task_name]
         if not os.path.exists(data_path):
-            print(f"⚠️  Skipping {task_name}: data file not found at {data_path}")
+            print(f"[WARN]  Skipping {task_name}: data file not found at {data_path}")
             return
         output_path = os.path.join(output_dir, f"{task_name}_results.json")
         eval_func(inferencer, data_path, image_dir, output_path, args.k_shot)
@@ -357,7 +352,7 @@ def main():
         data_path = args.data_path or os.path.join(args.benchmark_dir, TASK_DATA_MAP.get(args.task, ""))
         run_task(args.task, data_path, args.image_dir)
 
-    print(f"\n✅ Evaluation completed! Results saved to {output_dir}")
+    print(f"\n[OK] Evaluation completed! Results saved to {output_dir}")
 
 
 if __name__ == "__main__":

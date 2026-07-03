@@ -1,4 +1,3 @@
-"""Public release module documentation."""
 import base64
 import os
 import requests
@@ -11,7 +10,6 @@ JUDGE_MODEL = DEFAULT_JUDGE_MODEL
 
 
 def set_judge_config(api_base: str = None, model: str = None):
-    """Public release documentation."""
     global VLLM_API_BASE, JUDGE_MODEL
     if api_base:
         VLLM_API_BASE = api_base
@@ -20,7 +18,6 @@ def set_judge_config(api_base: str = None, model: str = None):
 
 
 def call_vllm_judge(prompt: str, image_path=None, max_tokens: int = 1024) -> str:
-    """Public release documentation."""
     messages = [{"role": "user", "content": []}]
 
 
@@ -61,7 +58,6 @@ def call_vllm_judge(prompt: str, image_path=None, max_tokens: int = 1024) -> str
 
 
 def mllm_assisted_extraction(prediction_text, question, expected_format, options=None, options_dict=None):
-    """Public release documentation."""
     prompt = f"""Given the following question and model prediction, extract the answer in the expected format.
 
 Question: {question}

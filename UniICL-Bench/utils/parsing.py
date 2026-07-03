@@ -1,14 +1,11 @@
-"""Public release module documentation."""
 import re
 
 
 def get_instruction_text(item):
-    """Public release documentation."""
     return item.get('instruction', item.get('text', ''))
 
 
 def extract_answer_from_tags(text):
-    """Public release documentation."""
     if not text:
         return None
     match = re.search(r'<answer>(.*?)</answer>', text, re.DOTALL | re.IGNORECASE)
@@ -18,7 +15,6 @@ def extract_answer_from_tags(text):
 
 
 def extract_option_letter(text):
-    """Public release documentation."""
     if not text:
         return None
 
@@ -37,7 +33,6 @@ def extract_option_letter(text):
 
 
 def extract_action_from_tags(text):
-    """Public release documentation."""
     if not text:
         return None
     match = re.search(r'<action>(.*?)</action>', text, re.DOTALL | re.IGNORECASE)
@@ -47,7 +42,6 @@ def extract_action_from_tags(text):
 
 
 def parse_mcq_options(question_text):
-    """Public release documentation."""
     options = {}
 
     pattern = r'([A-Z])[\.\)]\s*([^\n]+)'
@@ -60,7 +54,6 @@ def parse_mcq_options(question_text):
 
 
 def extract_score_from_annotation(annotation):
-    """Public release documentation."""
     if isinstance(annotation, (int, float)):
         return float(annotation)
 
@@ -86,7 +79,6 @@ def extract_score_from_annotation(annotation):
 
 
 def extract_label_from_annotation(annotation):
-    """Public release documentation."""
     if isinstance(annotation, str):
 
         answer_match = re.search(r'<answer>\s*([^<]+?)\s*</answer>', annotation, re.IGNORECASE)
@@ -99,7 +91,6 @@ def extract_label_from_annotation(annotation):
 
 
 def parse_option_label(text, valid_labels, strict_action=False):
-    """Public release documentation."""
     if not text:
         return None
 
@@ -123,7 +114,6 @@ def parse_option_label(text, valid_labels, strict_action=False):
 
 
 def _extract_label_from_text(text, options):
-    """Public release documentation."""
     if not text:
         return None
 

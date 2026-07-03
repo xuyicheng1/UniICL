@@ -281,7 +281,7 @@ class Bagel(PreTrainedModel):
             capm_contexts_list = []
             capm_masks_list = []
 
-            apply_to_demo_tokens = bool(getattr(self.capm.config, "apply_to_demo_tokens", False))
+            apply_to_demo_tokens = bool(getattr(self.capm.config, "apply_to_demo_tokens", True))
             is_gate_only = bool(getattr(self.capm.config, "gate_only", False))
 
             if is_gate_only:

@@ -1,4 +1,3 @@
-"""Public release module documentation."""
 import sys
 
 import torch
@@ -19,7 +18,6 @@ if DEFAULT_HPSV3_VENDOR_ROOT not in sys.path:
 # ==================== Q-Align ====================
 
 def load_qalign_model(model_path=None, device="cuda"):
-    """Public release documentation."""
     model_path = model_path or DEFAULT_QALIGN_MODEL
     print(f"Loading Q-Align model from {model_path}...")
     model = AutoModelForCausalLM.from_pretrained(
@@ -33,7 +31,6 @@ def load_qalign_model(model_path=None, device="cuda"):
 
 
 def compute_qalign_score(image_path, qalign_model):
-    """Public release documentation."""
     try:
 
         img = Image.open(image_path).convert('RGB')
@@ -61,7 +58,6 @@ def compute_qalign_score(image_path, qalign_model):
 
 
 def compute_qalign_batch_scores(image_paths, qalign_model, batch_size=32):
-    """Public release documentation."""
     results = {}
 
     for i in range(0, len(image_paths), batch_size):
@@ -106,7 +102,6 @@ def compute_qalign_batch_scores(image_paths, qalign_model, batch_size=32):
 # ==================== HPSv3 ====================
 
 def load_hpsv3_model(checkpoint_path: str):
-    """Public release documentation."""
     try:
         from hpsv3 import HPSv3RewardInferencer
 
@@ -123,7 +118,6 @@ def load_hpsv3_model(checkpoint_path: str):
 
 
 def compute_hpsv3_score(image_path: str, prompt: str, hps_model) -> float:
-    """Public release documentation."""
     if hps_model is None:
         return -1.0
     try:
@@ -141,7 +135,6 @@ _clip_processor = None
 
 
 def load_clip_model(model_name="openai/clip-vit-large-patch14", device="cuda"):
-    """Public release documentation."""
     global _clip_model, _clip_processor
     if _clip_model is not None:
         return _clip_model, _clip_processor
@@ -157,7 +150,6 @@ def load_clip_model(model_name="openai/clip-vit-large-patch14", device="cuda"):
 
 
 def compute_clip_score(image_path: str, prompt: str, clip_model=None, clip_processor=None, device="cuda") -> float:
-    """Public release documentation."""
     try:
         if clip_model is None or clip_processor is None:
             clip_model, clip_processor = load_clip_model(device=device)
@@ -194,7 +186,6 @@ def compute_clip_score(image_path: str, prompt: str, clip_model=None, clip_proce
 
 
 def compute_clip_score_batch(image_paths: list, prompts: list, clip_model=None, clip_processor=None, device="cuda", batch_size=32) -> list:
-    """Public release documentation."""
     if clip_model is None or clip_processor is None:
         clip_model, clip_processor = load_clip_model(device=device)
 

@@ -167,7 +167,6 @@ def motion_blur_opencv(image, kernel_size=15, angle=0):
 
 
 def shuffle_patch(image, num_splits, gap_size=2):
-    """Public release documentation."""
     h_splits, w_splits = num_splits
     img_w, img_h = image.size
 
@@ -218,7 +217,6 @@ def shuffle_patch(image, num_splits, gap_size=2):
 
 
 def inpainting(image, num_splits, blank_ratio=0.3, blank_color=(255, 255, 255)):
-    """Public release documentation."""
     h_splits, w_splits = num_splits
     img_w, img_h = image.size
 
