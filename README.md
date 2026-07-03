@@ -67,19 +67,19 @@ public model and dataset assets.
 
 <table>
   <tr>
-    <td width="25%">
+    <td width="25%" valign="top">
       <img src="https://img.shields.io/badge/Taxonomy-6%20capabilities-1f6feb?style=flat-square" alt="Taxonomy"><br>
       Capability-oriented organization of multimodal ICL into perception, imitation, conception, deduction, analogy, and discernment.
     </td>
-    <td width="25%">
+    <td width="25%" valign="top">
       <img src="https://img.shields.io/badge/Data-760K%20episodes-2da44e?style=flat-square" alt="Dataset"><br>
       A large-scale training suite with curated demonstration contexts for both understanding and generation tasks.
     </td>
-    <td width="25%">
+    <td width="25%" valign="top">
       <img src="https://img.shields.io/badge/Benchmark-15%20subtasks-f97316?style=flat-square" alt="Benchmark"><br>
       UniICL-Bench evaluates clean shot scaling and stability under context replacement, reordering, and noisy demonstrations.
     </td>
-    <td width="25%">
+    <td width="25%" valign="top">
       <img src="https://img.shields.io/badge/CAPM-Context%20adaptive-7c3aed?style=flat-square" alt="CAPM"><br>
       Context-Adaptive Prototype Modulator extracts demonstration prototypes and injects task-aware modulation into the backbone.
     </td>
